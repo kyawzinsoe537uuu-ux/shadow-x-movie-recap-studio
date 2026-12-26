@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SHADOW X • AI Movie Recap Pro Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23ca8a04'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b101b' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M16 24h32v22a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V24z' fill='url(%23g)'/%3E%3Cpath d='M16 18a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v5H16v-5z' fill='%231e293b' stroke='url(%23g)' stroke-width='2'/%3E%3Cpolygon points='28,31 28,43 40,37' fill='%23090d16'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #06080d;
@@ -31,10 +32,7 @@
       padding: 18px;
     }
 
-    .app {
-      max-width: 980px;
-      margin: 0 auto;
-    }
+    .app { max-width: 980px; margin: 0 auto; }
 
     .topbar {
       background: linear-gradient(145deg, #172134, #0c111b);
@@ -50,28 +48,57 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
     }
 
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25);
+    }
+
     .brand-title {
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 900;
       letter-spacing: 0.4px;
       background: linear-gradient(135deg, #ffffff, #e2e8f0, #fde047);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .brand-sub {
-      font-size: 0.84rem;
+    .brand-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
       color: var(--muted);
-      margin-top: 3px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--gold-soft);
+      color: #fde047;
     }
 
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
     .status-pill {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       padding: 6px 12px;
       border-radius: 999px;
@@ -97,33 +124,13 @@
       gap: 10px;
       margin-bottom: 14px;
     }
-    .card-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #f8fafc;
-    }
+    .card-title { font-size: 1rem; font-weight: 800; color: #f8fafc; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (max-width: 740px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 740px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
 
     input, select, textarea {
       width: 100%;
@@ -136,21 +143,10 @@
       padding: 10px 12px;
       outline: none;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: rgba(234, 179, 8, 0.55);
-    }
-    textarea {
-      min-height: 150px;
-      resize: vertical;
-      line-height: 1.6;
-    }
+    input:focus, select:focus, textarea:focus { border-color: rgba(234, 179, 8, 0.55); }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 
     button {
       cursor: pointer;
@@ -167,45 +163,15 @@
     button:hover { filter: brightness(1.15); transform: translateY(-1px); }
     button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #eab308, #ca8a04);
-      color: #090d16;
-      border: none;
-      font-weight: 900;
-    }
-    .btn-cyan {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #ffffff;
-      border: none;
-    }
-    .btn-emerald {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      border: none;
-    }
-    .btn-ghost {
-      background: #0b101b;
-      color: var(--muted);
-    }
+    .btn-gold { background: linear-gradient(135deg, #eab308, #ca8a04); color: #090d16; border: none; font-weight: 900; }
+    .btn-cyan { background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; border: none; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border: none; }
+    .btn-rose { background: linear-gradient(135deg, #f43f5e, #be123c); color: #ffffff; border: none; }
+    .btn-ghost { background: #0b101b; color: var(--muted); }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .tab-btn {
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      border-radius: 999px;
-      background: #0a0f18;
-      color: var(--muted);
-    }
-    .tab-btn.active {
-      background: var(--gold-soft);
-      color: #fde047;
-      border-color: rgba(234, 179, 8, 0.55);
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab-btn { padding: 8px 14px; font-size: 0.85rem; border-radius: 999px; background: #0a0f18; color: var(--muted); }
+    .tab-btn.active { background: var(--gold-soft); color: #fde047; border-color: rgba(234, 179, 8, 0.55); }
 
     .output-box {
       background: #080c14;
@@ -215,57 +181,48 @@
       white-space: pre-wrap;
       line-height: 1.68;
       font-size: 0.92rem;
-      min-height: 180px;
+      min-height: 160px;
       color: #f8fafc;
     }
 
-    .scene-grid {
+    .scene-grid { display: grid; gap: 10px; }
+    .scene-card { background: #090e18; border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
+    .scene-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .scene-badge { font-size: 0.75rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .scene-narration { font-size: 0.88rem; color: #e2e8f0; margin-bottom: 8px; line-height: 1.55; }
+    .scene-prompt { font-size: 0.86rem; color: #fde047; background: #0d1320; border: 1px dashed rgba(234, 179, 8, 0.3); border-radius: 10px; padding: 9px 11px; line-height: 1.5; }
+
+    .video-stage {
       display: grid;
-      gap: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
     }
-    .scene-card {
-      background: #090e18;
-      border: 1px solid var(--border);
+    @media (max-width: 740px) { .video-stage { grid-template-columns: 1fr; } }
+
+    .canvas-wrap {
+      background: #05070c;
+      border: 1px solid rgba(234, 179, 8, 0.3);
       border-radius: 14px;
-      padding: 13px;
+      padding: 10px;
+      text-align: center;
     }
-    .scene-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .scene-badge {
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    .scene-narration {
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      margin-bottom: 8px;
-      line-height: 1.55;
-    }
-    .scene-prompt {
-      font-size: 0.86rem;
-      color: #fde047;
-      background: #0d1320;
-      border: 1px dashed rgba(234, 179, 8, 0.3);
+    #videoCanvas {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
       border-radius: 10px;
-      padding: 9px 11px;
-      line-height: 1.5;
+      background: #020408;
+    }
+    #renderedVideo {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
     }
 
-    .history-list {
-      display: grid;
-      gap: 8px;
-    }
+    .history-list { display: grid; gap: 8px; }
     .history-item {
       display: flex;
       flex-wrap: wrap;
@@ -289,7 +246,6 @@
       font-size: 0.85rem;
       padding: 10px 16px;
       border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
       transform: translateY(8px);
@@ -302,99 +258,122 @@
 <body>
   <div class="app">
     <div class="topbar">
-      <div>
-        <div class="brand-title">SHADOW X • AI Movie Recap Pro Studio</div>
-        <div class="brand-sub">Script Engine + Character Lock + Scene Visual Prompt Builder + Export</div>
+      <div class="brand-wrap">
+        <!-- APP ICON SVG -->
+        <svg class="app-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="sxGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#ca8a04"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b101b" stroke="url(#sxGold)" stroke-width="3"/>
+          <path d="M14 25h36v23a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V25z" fill="url(#sxGold)"/>
+          <path d="M14 18a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v5H14v-5z" fill="#1e293b" stroke="url(#sxGold)" stroke-width="2"/>
+          <line x1="22" y1="14" x2="18" y2="23" stroke="#fde047" stroke-width="3"/>
+          <line x1="34" y1="14" x2="30" y2="23" stroke="#fde047" stroke-width="3"/>
+          <line x1="46" y1="14" x2="42" y2="23" stroke="#fde047" stroke-width="3"/>
+          <polygon points="27,31 27,45 41,38" fill="#090d16"/>
+        </svg>
+        <div>
+          <div class="brand-title">SHADOW X • AI Movie Recap Pro Studio</div>
+          <div class="brand-sub" data-i18n="subtitle">Script Engine + Character Lock + Scene Prompts + Video Export</div>
+        </div>
       </div>
+
       <div class="pill-row">
+        <div class="lang-switch">
+          <button type="button" id="langMy" class="lang-btn active" onclick="setLanguage('my')">🇲🇲 မြန်မာ</button>
+          <button type="button" id="langEn" class="lang-btn" onclick="setLanguage('en')">🇬🇧 English</button>
+        </div>
         <span id="backendStatus" class="status-pill">MODE: SMART ENGINE</span>
-        <button type="button" class="btn-ghost" onclick="toggleBackendMode()">⚙ API / Smart Switch</button>
+        <button type="button" class="btn-ghost" style="padding:7px 12px; font-size:0.8rem;" onclick="toggleBackendMode()" data-i18n="apiSwitch">⚙ API / Smart</button>
       </div>
     </div>
 
     <div id="apiConfigCard" class="card hidden">
       <div class="card-head">
-        <span class="card-title">Backend Endpoint Settings (Flask + Gemini API)</span>
+        <span class="card-title" data-i18n="apiSettings">Backend Endpoint Settings (Flask + Gemini API)</span>
       </div>
       <div class="grid-2">
         <div>
-          <label for="apiUrlInput">Backend URL (/api/recap)</label>
-          <input id="apiUrlInput" type="text" value="/api/recap" placeholder="http://localhost:5000/api/recap" />
+          <label for="apiUrlInput" data-i18n="apiUrlLabel">Backend URL (/api/recap)</label>
+          <input id="apiUrlInput" type="text" value="/api/recap" />
         </div>
         <div style="display:flex; align-items:flex-end; gap:8px;">
-          <button type="button" class="btn-cyan" onclick="testBackendConnection()">Connection စစ်မည်</button>
-          <button type="button" class="btn-ghost" onclick="toggleBackendMode()">ပိတ်မည်</button>
+          <button type="button" class="btn-cyan" onclick="testBackendConnection()" data-i18n="testConn">Connection စစ်မည်</button>
+          <button type="button" class="btn-ghost" onclick="toggleBackendMode()" data-i18n="closeBtn">ပိတ်မည်</button>
         </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <span class="card-title">၁။ ဇာတ်လမ်း၊ ဇာတ်ကောင်နှင့် ပုံစံ သတ်မှတ်ချက်</span>
-        <button type="button" class="btn-ghost" onclick="loadSampleProject()">🎬 နမူနာ ပရောဂျက်ထည့်မည်</button>
+        <span class="card-title" data-i18n="sec1Title">၁။ ဇာတ်လမ်း၊ ဇာတ်ကောင်နှင့် ပုံစံ သတ်မှတ်ချက်</span>
+        <button type="button" class="btn-ghost" onclick="loadSampleProject()" data-i18n="sampleBtn">🎬 နမူနာ ပရောဂျက်ထည့်မည်</button>
       </div>
 
       <div class="grid-3" style="margin-bottom: 12px;">
         <div>
-          <label for="genreTone">Recap Tone & Style</label>
+          <label for="genreTone" data-i18n="toneLabel">Recap Tone & Style</label>
           <select id="genreTone">
-            <option value="suspense_thriller">🕵️ Suspense & Twist (ဆိုင်းမဆင့်ဗုံမဆင့်)</option>
-            <option value="youtuber_hype">🔥 YouTuber Recap Hype (သွက်လက်ဆွဲဆောင်မှုရှိ)</option>
-            <option value="dark_horror">👻 Dark Horror / Supernatural (ထိတ်လန့်ဖွယ်)</option>
-            <option value="emotional_drama">💔 Emotional Drama (စိတ်ထိခိုက်ဖွယ်)</option>
-            <option value="comedy_roast">😂 Comedy & Roast (ဟာသ / ဖဲ့စရာ)</option>
+            <option value="suspense_thriller">🕵️ Suspense & Twist</option>
+            <option value="youtuber_hype">🔥 YouTuber Recap Hype</option>
+            <option value="dark_horror">👻 Dark Horror / Supernatural</option>
+            <option value="emotional_drama">💔 Emotional Drama</option>
+            <option value="comedy_roast">😂 Comedy & Roast</option>
           </select>
         </div>
 
         <div>
-          <label for="targetFormat">Platform & Length</label>
+          <label for="targetFormat" data-i18n="formatLabel">Platform & Length</label>
           <select id="targetFormat">
             <option value="tiktok_60s">📱 TikTok / Reels (45–60s Fast Recap)</option>
             <option value="yt_short">⚡ YouTube Shorts (60s Punchy)</option>
-            <option value="yt_long">📺 YouTube Long Recap (Detailed Narrative)</option>
+            <option value="yt_long">📺 YouTube Long Recap (Detailed)</option>
           </select>
         </div>
 
         <div>
-          <label for="visualStyle">Visual / Image Style</label>
+          <label for="visualStyle" data-i18n="styleLabel">Visual / Image Style</label>
           <input id="visualStyle" type="text" value="Cinematic 35mm film grain, dramatic chiaroscuro lighting, photorealistic, 8k" />
         </div>
       </div>
 
       <div class="grid-2" style="margin-bottom: 12px;">
         <div>
-          <label for="characterLock">Character Consistency Lock (ဇာတ်ကောင် အသွင်အပြင် တသမတ်တည်း ဖြစ်စေရန်)</label>
-          <input id="characterLock" type="text" placeholder="ဥပမာ - ၂၅ နှစ်အရွယ် အမျိုးသား၊ ဂျင်းဂျာကင်အနက်၊ ဘယ်ဘက်မျက်ခုံးအမာရွတ်" />
+          <label for="characterLock" data-i18n="charLabel">Character Consistency Lock</label>
+          <input id="characterLock" type="text" placeholder="ဥပမာ - ၂၅ နှစ်အရွယ် အမျိုးသား၊ ဂျင်းဂျာကင်အနက်" />
         </div>
         <div>
-          <label for="cameraAspect">Aspect Ratio & Camera Motion</label>
+          <label for="cameraAspect" data-i18n="camLabel">Aspect Ratio & Camera Motion</label>
           <input id="cameraAspect" type="text" value="9:16 vertical, slow push-in dolly shot, shallow depth of field" />
         </div>
       </div>
 
       <div>
-        <label for="sourceStory">ဇာတ်လမ်းစာသား / Plot / Recap Notes</label>
-        <textarea id="sourceStory" placeholder="ဇာတ်လမ်းအကျဉ်း၊ ဇာတ်ကွက်အဆင့်ဆင့် သို့မဟုတ် Script စာသား အပြည့်အစုံကို ထည့်ပါ..."></textarea>
+        <label for="sourceStory" data-i18n="storyLabel">ဇာတ်လမ်းစာသား / Plot / Recap Notes</label>
+        <textarea id="sourceStory" placeholder="ဇာတ်လမ်းအကျဉ်း သို့မဟုတ် Script စာသား အပြည့်အစုံကို ထည့်ပါ..."></textarea>
       </div>
 
       <div class="btn-row">
-        <button type="button" id="generateBtn" class="btn-gold" onclick="runRecapStudio()">🚀 Full Recap Package ထုတ်မည်</button>
+        <button type="button" id="generateBtn" class="btn-gold" onclick="runRecapStudio()" data-i18n="genBtn">🚀 Full Recap Package ထုတ်မည်</button>
         <button type="button" class="btn-emerald" onclick="exportPackageJson()">⬇ Export JSON</button>
         <button type="button" class="btn-cyan" onclick="exportScriptTxt()">⬇ Export Script (.txt)</button>
-        <button type="button" class="btn-ghost" onclick="resetStudio()">🗑 ရှင်းမည်</button>
+        <button type="button" class="btn-ghost" onclick="resetStudio()" data-i18n="clearBtn">🗑 ရှင်းမည်</button>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <span class="card-title">၂။ ထွက်လာသော Recap Script & Voiceover</span>
-        <button type="button" class="btn-emerald" style="padding: 6px 12px; font-size: 0.82rem;" onclick="copyActiveTab()">📋 ကူးယူမည်</button>
+        <span class="card-title" data-i18n="sec2Title">၂။ ထွက်လာသော Recap Script & Voiceover</span>
+        <button type="button" class="btn-emerald" style="padding: 6px 12px; font-size: 0.82rem;" onclick="copyActiveTab()" data-i18n="copyBtn">📋 ကူးယူမည်</button>
       </div>
 
       <div class="tabs">
-        <button type="button" id="tabFullScript" class="tab-btn active" onclick="switchOutputTab('full')">Full Recap Script</button>
-        <button type="button" id="tabVoiceover" class="tab-btn" onclick="switchOutputTab('voice')">Clean Voiceover (TTS)</button>
-        <button type="button" id="tabTitleMeta" class="tab-btn" onclick="switchOutputTab('meta')">Title / Hook / Tags</button>
+        <button type="button" id="tabFullScript" class="tab-btn active" onclick="switchOutputTab('full')" data-i18n="tabFull">Full Recap Script</button>
+        <button type="button" id="tabVoiceover" class="tab-btn" onclick="switchOutputTab('voice')" data-i18n="tabVoice">Clean Voiceover (TTS)</button>
+        <button type="button" id="tabTitleMeta" class="tab-btn" onclick="switchOutputTab('meta')" data-i18n="tabMeta">Title / Hook / Tags</button>
       </div>
 
       <div id="outputDisplay" class="output-box">Recap Script က ဒီနေရာမှာ ပေါ်လာပါမည်။</div>
@@ -402,18 +381,53 @@
 
     <div class="card">
       <div class="card-head">
-        <span class="card-title">၃။ Scene-by-Scene Image & Video Prompts</span>
-        <button type="button" class="btn-cyan" style="padding: 6px 12px; font-size: 0.82rem;" onclick="copyAllScenePrompts()">📋 Prompts အားလုံး ကူးယူမည်</button>
+        <span class="card-title" data-i18n="sec3Title">၃။ Scene-by-Scene Image & Video Prompts</span>
+        <button type="button" class="btn-cyan" style="padding: 6px 12px; font-size: 0.82rem;" onclick="copyAllScenePrompts()" data-i18n="copyPromptsBtn">📋 Prompts အားလုံး ကူးယူမည်</button>
       </div>
       <div id="sceneList" class="scene-grid">
         <div class="scene-card" style="color: var(--muted);">Scene Prompts များက ဒီနေရာမှာ ပေါ်လာပါမည်။</div>
       </div>
     </div>
 
+    <!-- VIDEO STUDIO SECTION -->
     <div class="card">
       <div class="card-head">
-        <span class="card-title">၄။ သိမ်းဆည်းထားသော Recap မှတ်တမ်းများ</span>
-        <button type="button" class="btn-ghost" style="padding: 6px 12px; font-size: 0.82rem;" onclick="clearHistory()">မှတ်တမ်းရှင်းမည်</button>
+        <span class="card-title" data-i18n="secVideoTitle">၄။ Recap Video ထုတ်ရန် (Auto Video Generator .webm)</span>
+        <span id="videoStatus" style="font-size:0.8rem; color:var(--muted);">Ready</span>
+      </div>
+      <div class="video-stage">
+        <div class="canvas-wrap">
+          <canvas id="videoCanvas" width="720" height="1280"></canvas>
+          <video id="renderedVideo" class="hidden" controls playsinline></video>
+        </div>
+        <div>
+          <label for="secPerScene" data-i18n="secPerSceneLabel">Scene တစ်ခုချင်းစီ ပြသချိန် (စက္ကန့်)</label>
+          <input id="secPerScene" type="number" min="2" max="10" value="3" style="margin-bottom:12px;" />
+
+          <label for="videoTheme" data-i18n="videoThemeLabel">Video Background Theme</label>
+          <select id="videoTheme" style="margin-bottom:14px;">
+            <option value="noir">🎬 Cinematic Noir Gold</option>
+            <option value="crimson">👻 Horror Crimson Dark</option>
+            <option value="cyber">⚡ Neon Cyber Blue</option>
+          </select>
+
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" id="renderVideoBtn" class="btn-rose" onclick="generateRecapVideo()" data-i18n="genVideoBtn">🎥 Video ထုတ်မည် (.webm)</button>
+            <a id="downloadVideoLink" class="hidden" download="shadow-x-recap.webm">
+              <button type="button" class="btn-emerald" data-i18n="dlVideoBtn">⬇ Video Download</button>
+            </a>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:12px; line-height:1.55;" data-i18n="videoNote">
+            Scene များမှ စာသားနှင့် Caption များကို 9:16 TikTok/Shorts Vertical Video (.webm) အဖြစ် Browser ထဲတွင် တိုက်ရိုက် ဖန်တီးပေးပါမည်။
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title" data-i18n="sec4Title">၅။ သိမ်းဆည်းထားသော Recap မှတ်တမ်းများ</span>
+        <button type="button" class="btn-ghost" style="padding: 6px 12px; font-size: 0.82rem;" onclick="clearHistory()" data-i18n="clearHistBtn">မှတ်တမ်းရှင်းမည်</button>
       </div>
       <div id="historyList" class="history-list"></div>
     </div>
@@ -422,15 +436,90 @@
   <div id="toast" class="toast">ကူးယူပြီးပါပြီ!</div>
 
   <script>
+    const I18N = {
+      my: {
+        subtitle: "Script Engine + Character Lock + Scene Prompts + Video Export",
+        apiSwitch: "⚙ API / Smart",
+        apiSettings: "Backend Endpoint Settings (Flask + Gemini API)",
+        apiUrlLabel: "Backend URL (/api/recap)",
+        testConn: "Connection စစ်မည်",
+        closeBtn: "ပိတ်မည်",
+        sec1Title: "၁။ ဇာတ်လမ်း၊ ဇာတ်ကောင်နှင့် ပုံစံ သတ်မှတ်ချက်",
+        sampleBtn: "🎬 နမူနာ ပရောဂျက်ထည့်မည်",
+        toneLabel: "Recap Tone & Style",
+        formatLabel: "Platform & Length",
+        styleLabel: "Visual / Image Style",
+        charLabel: "Character Consistency Lock (ဇာတ်ကောင် အသွင်အပြင်)",
+        camLabel: "Aspect Ratio & Camera Motion",
+        storyLabel: "ဇာတ်လမ်းစာသား / Plot / Recap Notes",
+        genBtn: "🚀 Full Recap Package ထုတ်မည်",
+        clearBtn: "🗑 ရှင်းမည်",
+        sec2Title: "၂။ ထွက်လာသော Recap Script & Voiceover",
+        copyBtn: "📋 ကူးယူမည်",
+        tabFull: "Full Recap Script",
+        tabVoice: "Clean Voiceover (TTS)",
+        tabMeta: "Title / Hook / Tags",
+        sec3Title: "၃။ Scene-by-Scene Image & Video Prompts",
+        copyPromptsBtn: "📋 Prompts အားလုံး ကူးယူမည်",
+        secVideoTitle: "၄။ Recap Video ထုတ်ရန် (Auto Video Generator .webm)",
+        secPerSceneLabel: "Scene တစ်ခုချင်းစီ ပြသချိန် (စက္ကန့်)",
+        videoThemeLabel: "Video Background Theme",
+        genVideoBtn: "🎥 Video ထုတ်မည် (.webm)",
+        dlVideoBtn: "⬇ Video Download",
+        videoNote: "Scene များမှ စာသားနှင့် Caption များကို 9:16 TikTok/Shorts Vertical Video (.webm) အဖြစ် Browser ထဲတွင် တိုက်ရိုက် ဖန်တီးပေးပါမည်။",
+        sec4Title: "၅။ သိမ်းဆည်းထားသော Recap မှတ်တမ်းများ",
+        clearHistBtn: "မှတ်တမ်းရှင်းမည်"
+      },
+      en: {
+        subtitle: "Script Engine + Character Lock + Scene Prompts + Video Export",
+        apiSwitch: "⚙ API / Smart",
+        apiSettings: "Backend Endpoint Settings (Flask + Gemini API)",
+        apiUrlLabel: "Backend URL (/api/recap)",
+        testConn: "Test Connection",
+        closeBtn: "Close",
+        sec1Title: "1. Story, Character & Style Settings",
+        sampleBtn: "🎬 Load Sample Project",
+        toneLabel: "Recap Tone & Style",
+        formatLabel: "Platform & Length",
+        styleLabel: "Visual / Image Style",
+        charLabel: "Character Consistency Lock",
+        camLabel: "Aspect Ratio & Camera Motion",
+        storyLabel: "Story Plot / Recap Notes",
+        genBtn: "🚀 Generate Full Recap Package",
+        clearBtn: "🗑 Clear",
+        sec2Title: "2. Generated Recap Script & Voiceover",
+        copyBtn: "📋 Copy",
+        tabFull: "Full Recap Script",
+        tabVoice: "Clean Voiceover (TTS)",
+        tabMeta: "Title / Hook / Tags",
+        sec3Title: "3. Scene-by-Scene Image & Video Prompts",
+        copyPromptsBtn: "📋 Copy All Prompts",
+        secVideoTitle: "4. Recap Video Studio (Auto Video Generator .webm)",
+        secPerSceneLabel: "Duration per Scene (Seconds)",
+        videoThemeLabel: "Video Background Theme",
+        genVideoBtn: "🎥 Render Video (.webm)",
+        dlVideoBtn: "⬇ Download Video",
+        videoNote: "Directly renders your scenes and captions into a 9:16 TikTok/Shorts vertical video (.webm) inside your browser.",
+        sec4Title: "5. Saved Recap History",
+        clearHistBtn: "Clear History"
+      }
+    };
+
+    let currentLang = "my";
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById("langMy").classList.toggle("active", lang === "my");
+      document.getElementById("langEn").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+    }
+
     const STORAGE_KEY = "shadow_x_recap_studio_history_v1";
     let useBackendApi = false;
     let currentTab = "full";
-    let lastGeneratedPackage = {
-      fullScript: "",
-      voiceover: "",
-      meta: "",
-      scenes: []
-    };
+    let lastGeneratedPackage = { fullScript: "", voiceover: "", meta: "", scenes: [] };
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -487,7 +576,6 @@
     function buildSmartPackage(input) {
       const chunks = splitStoryChunks(input.story);
       const isLong = input.format === "yt_long";
-
       const toneTemplates = {
         suspense_thriller: {
           hook: "ဒီတံခါးကို ဖွင့်လိုက်တဲ့အခါ ဘယ်သူမှ မမျှော်လင့်ထားတဲ့ လျှို့ဝှက်ချက်တစ်ခု ထွက်ပေါ်လာခဲ့တယ်...",
@@ -520,26 +608,13 @@
       const bodyChunks = isLong ? chunks : chunks.slice(0, 4);
 
       const fullScript = [
-        `【 00:00 - HOOK 】`,
-        tpl.hook,
-        ``,
-        `【 STORY PROGRESSION 】`,
-        ...bodyChunks.map((c, idx) => `Scene ${idx + 1}: ${c}`),
-        ``,
-        `【 CLIMAX / TWIST 】`,
-        tpl.twist,
-        ``,
-        `【 OUTRO & CTA 】`,
-        tpl.cta
+        `【 00:00 - HOOK 】`, tpl.hook, ``,
+        `【 STORY PROGRESSION 】`, ...bodyChunks.map((c, idx) => `Scene ${idx + 1}: ${c}`), ``,
+        `【 CLIMAX / TWIST 】`, tpl.twist, ``,
+        `【 OUTRO & CTA 】`, tpl.cta
       ].join("\n");
 
-      const voiceover = [
-        tpl.hook,
-        ...bodyChunks,
-        tpl.twist,
-        tpl.cta
-      ].join(" ");
-
+      const voiceover = [tpl.hook, ...bodyChunks, tpl.twist, tpl.cta].join(" ");
       const meta = [
         `Suggested Title: ${bodyChunks[0].slice(0, 42)}... | Movie Recap`,
         `Hook Line: ${tpl.hook}`,
@@ -558,10 +633,7 @@
 
     async function runRecapStudio() {
       const story = document.getElementById("sourceStory").value.trim();
-      if (!story) {
-        alert("ဇာတ်လမ်းစာသားကို အရင် ထည့်ပေးပါ။");
-        return;
-      }
+      if (!story) { alert("ဇာတ်လမ်းစာသားကို အရင် ထည့်ပေးပါ။"); return; }
 
       const payload = {
         tone: document.getElementById("genreTone").value,
@@ -590,20 +662,21 @@
         } else {
           pkg = buildSmartPackage(payload);
         }
-
         lastGeneratedPackage = pkg;
         renderPackage(pkg);
         saveHistoryEntry(payload, pkg);
+        drawPreviewFrame(0);
         toast("Recap Package ထုတ်ပြီးပါပြီ!");
       } catch {
         const fallbackPkg = buildSmartPackage(payload);
         lastGeneratedPackage = fallbackPkg;
         renderPackage(fallbackPkg);
         saveHistoryEntry(payload, fallbackPkg);
+        drawPreviewFrame(0);
         toast("Smart Engine ဖြင့် ထုတ်ပြီးပါပြီ!");
       } finally {
         btn.disabled = false;
-        btn.textContent = "🚀 Full Recap Package ထုတ်မည်";
+        btn.textContent = I18N[currentLang].genBtn;
       }
     }
 
@@ -626,12 +699,122 @@
       `).join("");
     }
 
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let yy = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + " ";
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, yy);
+          line = words[i] + " ";
+          yy += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line.trim()) ctx.fillText(line.trim(), x, yy);
+    }
+
+    function drawPreviewFrame(sceneIdx = 0) {
+      const canvas = document.getElementById("videoCanvas");
+      const ctx = canvas.getContext("2d");
+      const theme = document.getElementById("videoTheme").value;
+      const scenes = lastGeneratedPackage.scenes || [];
+      const sc = scenes[sceneIdx] || { index: 1, narration: "SHADOW X • AI Movie Recap Pro Studio" };
+
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      if (theme === "crimson") {
+        grad.addColorStop(0, "#240710");
+        grad.addColorStop(1, "#090407");
+      } else if (theme === "cyber") {
+        grad.addColorStop(0, "#061b33");
+        grad.addColorStop(1, "#050914");
+      } else {
+        grad.addColorStop(0, "#1c190f");
+        grad.addColorStop(1, "#07090e");
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Decorative film bars
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, canvas.width, 90);
+      ctx.fillRect(0, canvas.height - 90, canvas.width, 90);
+
+      // Header badge
+      ctx.fillStyle = "#eab308";
+      ctx.font = "bold 30px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("SHADOW X • RECAP", canvas.width / 2, 165);
+
+      ctx.fillStyle = "rgba(56,189,248,0.22)";
+      ctx.fillRect(canvas.width / 2 - 90, 210, 180, 48);
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(`SCENE ${sc.index}`, canvas.width / 2, 243);
+
+      // Narration Caption
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 34px sans-serif";
+      wrapCanvasText(ctx, sc.narration, canvas.width / 2, 520, 610, 56);
+
+      // Footer tag
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "22px sans-serif";
+      ctx.fillText("AI Movie Recap Pro Studio", canvas.width / 2, canvas.height - 140);
+    }
+
+    async function generateRecapVideo() {
+      const scenes = lastGeneratedPackage.scenes || [];
+      if (!scenes.length) {
+        alert("Recap Script အရင် ထုတ်ပေးပါ။");
+        return;
+      }
+
+      const canvas = document.getElementById("videoCanvas");
+      const secPerScene = Math.max(2, Math.min(10, Number(document.getElementById("secPerScene").value) || 3));
+      const statusEl = document.getElementById("videoStatus");
+      const renderBtn = document.getElementById("renderVideoBtn");
+      const videoEl = document.getElementById("renderedVideo");
+      const dlLink = document.getElementById("downloadVideoLink");
+
+      renderBtn.disabled = true;
+      statusEl.textContent = "Rendering...";
+
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp8" });
+      const chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+      const done = new Promise(resolve => { recorder.onstop = resolve; });
+      recorder.start();
+
+      for (let i = 0; i < scenes.length; i++) {
+        statusEl.textContent = `Rendering Scene ${i + 1}/${scenes.length}...`;
+        drawPreviewFrame(i);
+        await new Promise(r => setTimeout(r, secPerScene * 1000));
+      }
+
+      recorder.stop();
+      await done;
+
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const url = URL.createObjectURL(blob);
+      videoEl.src = url;
+      videoEl.classList.remove("hidden");
+      dlLink.href = url;
+      dlLink.classList.remove("hidden");
+      statusEl.textContent = "✅ Video Ready";
+      renderBtn.disabled = false;
+      toast("Video ထုတ်ပြီးပါပြီ!");
+    }
+
     function switchOutputTab(tab) {
       currentTab = tab;
       document.getElementById("tabFullScript").classList.toggle("active", tab === "full");
       document.getElementById("tabVoiceover").classList.toggle("active", tab === "voice");
       document.getElementById("tabTitleMeta").classList.toggle("active", tab === "meta");
-
       const disp = document.getElementById("outputDisplay");
       if (tab === "full") disp.textContent = lastGeneratedPackage.fullScript || "Recap Script က ဒီနေရာမှာ ပေါ်လာပါမည်။";
       else if (tab === "voice") disp.textContent = lastGeneratedPackage.voiceover || "Voiceover စာသားက ဒီနေရာမှာ ပေါ်လာပါမည်။";
@@ -681,14 +864,7 @@
     function saveHistoryEntry(payload, pkg) {
       try {
         const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        list.unshift({
-          id: Date.now(),
-          time: new Date().toLocaleTimeString(),
-          tone: payload.tone,
-          format: payload.format,
-          preview: payload.story.slice(0, 60),
-          pkg
-        });
+        list.unshift({ id: Date.now(), time: new Date().toLocaleTimeString(), tone: payload.tone, format: payload.format, preview: payload.story.slice(0, 60), pkg });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
         renderHistory();
       } catch {}
@@ -704,10 +880,7 @@
       }
       el.innerHTML = list.map((item, i) => `
         <div class="history-item">
-          <div>
-            <strong>${item.tone}</strong> • <span style="color:var(--muted);">${item.time}</span><br/>
-            <span>${item.preview}...</span>
-          </div>
+          <div><strong>${item.tone}</strong> • <span style="color:var(--muted);">${item.time}</span><br/><span>${item.preview}...</span></div>
           <button type="button" class="btn-ghost" style="padding:6px 12px; font-size:0.8rem;" onclick="loadHistoryAt(${i})">ပြန်ဖွင့်မည်</button>
         </div>
       `).join("");
@@ -719,15 +892,14 @@
       if (list[index] && list[index].pkg) {
         lastGeneratedPackage = list[index].pkg;
         renderPackage(lastGeneratedPackage);
+        drawPreviewFrame(0);
         toast("မှတ်တမ်းကို ပြန်ဖွင့်ပြီးပါပြီ!");
       }
     }
 
-    function clearHistory() {
-      localStorage.removeItem(STORAGE_KEY);
-      renderHistory();
-    }
+    function clearHistory() { localStorage.removeItem(STORAGE_KEY); renderHistory(); }
 
+    drawPreviewFrame(0);
     renderHistory();
   </script>
 </body>
