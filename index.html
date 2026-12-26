@@ -1,3 +1,734 @@
-flask
-google-genai
-gunicorn
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADOW X • AI Movie Recap Pro Studio</title>
+  <style>
+    :root {
+      --bg: #06080d;
+      --card: #101622;
+      --card-2: #161f30;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(234, 179, 8, 0.09), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.09), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: linear-gradient(145deg, #172134, #0c111b);
+      border: 1px solid rgba(234, 179, 8, 0.32);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(135deg, #ffffff, #e2e8f0, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .card {
+      background: linear-gradient(160deg, rgba(16, 22, 34, 0.96), rgba(11, 15, 24, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 740px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(234, 179, 8, 0.55);
+    }
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      color: var(--text);
+      background: var(--card-2);
+      transition: 0.15s ease;
+    }
+    button:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #eab308, #ca8a04);
+      color: #090d16;
+      border: none;
+      font-weight: 900;
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border: none;
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border: none;
+    }
+    .btn-ghost {
+      background: #0b101b;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: 999px;
+      background: #0a0f18;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--gold-soft);
+      color: #fde047;
+      border-color: rgba(234, 179, 8, 0.55);
+    }
+
+    .output-box {
+      background: #080c14;
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      white-space: pre-wrap;
+      line-height: 1.68;
+      font-size: 0.92rem;
+      min-height: 180px;
+      color: #f8fafc;
+    }
+
+    .scene-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .scene-card {
+      background: #090e18;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .scene-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .scene-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .scene-narration {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      line-height: 1.55;
+    }
+    .scene-prompt {
+      font-size: 0.86rem;
+      color: #fde047;
+      background: #0d1320;
+      border: 1px dashed rgba(234, 179, 8, 0.3);
+      border-radius: 10px;
+      padding: 9px 11px;
+      line-height: 1.5;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+    }
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #090e18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+    }
+    .hidden { display: none; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #10b981;
+      color: #05110b;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: 0.2s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div>
+        <div class="brand-title">SHADOW X • AI Movie Recap Pro Studio</div>
+        <div class="brand-sub">Script Engine + Character Lock + Scene Visual Prompt Builder + Export</div>
+      </div>
+      <div class="pill-row">
+        <span id="backendStatus" class="status-pill">MODE: SMART ENGINE</span>
+        <button type="button" class="btn-ghost" onclick="toggleBackendMode()">⚙ API / Smart Switch</button>
+      </div>
+    </div>
+
+    <div id="apiConfigCard" class="card hidden">
+      <div class="card-head">
+        <span class="card-title">Backend Endpoint Settings (Flask + Gemini API)</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="apiUrlInput">Backend URL (/api/recap)</label>
+          <input id="apiUrlInput" type="text" value="/api/recap" placeholder="http://localhost:5000/api/recap" />
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:8px;">
+          <button type="button" class="btn-cyan" onclick="testBackendConnection()">Connection စစ်မည်</button>
+          <button type="button" class="btn-ghost" onclick="toggleBackendMode()">ပိတ်မည်</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">၁။ ဇာတ်လမ်း၊ ဇာတ်ကောင်နှင့် ပုံစံ သတ်မှတ်ချက်</span>
+        <button type="button" class="btn-ghost" onclick="loadSampleProject()">🎬 နမူနာ ပရောဂျက်ထည့်မည်</button>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 12px;">
+        <div>
+          <label for="genreTone">Recap Tone & Style</label>
+          <select id="genreTone">
+            <option value="suspense_thriller">🕵️ Suspense & Twist (ဆိုင်းမဆင့်ဗုံမဆင့်)</option>
+            <option value="youtuber_hype">🔥 YouTuber Recap Hype (သွက်လက်ဆွဲဆောင်မှုရှိ)</option>
+            <option value="dark_horror">👻 Dark Horror / Supernatural (ထိတ်လန့်ဖွယ်)</option>
+            <option value="emotional_drama">💔 Emotional Drama (စိတ်ထိခိုက်ဖွယ်)</option>
+            <option value="comedy_roast">😂 Comedy & Roast (ဟာသ / ဖဲ့စရာ)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="targetFormat">Platform & Length</label>
+          <select id="targetFormat">
+            <option value="tiktok_60s">📱 TikTok / Reels (45–60s Fast Recap)</option>
+            <option value="yt_short">⚡ YouTube Shorts (60s Punchy)</option>
+            <option value="yt_long">📺 YouTube Long Recap (Detailed Narrative)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="visualStyle">Visual / Image Style</label>
+          <input id="visualStyle" type="text" value="Cinematic 35mm film grain, dramatic chiaroscuro lighting, photorealistic, 8k" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div>
+          <label for="characterLock">Character Consistency Lock (ဇာတ်ကောင် အသွင်အပြင် တသမတ်တည်း ဖြစ်စေရန်)</label>
+          <input id="characterLock" type="text" placeholder="ဥပမာ - ၂၅ နှစ်အရွယ် အမျိုးသား၊ ဂျင်းဂျာကင်အနက်၊ ဘယ်ဘက်မျက်ခုံးအမာရွတ်" />
+        </div>
+        <div>
+          <label for="cameraAspect">Aspect Ratio & Camera Motion</label>
+          <input id="cameraAspect" type="text" value="9:16 vertical, slow push-in dolly shot, shallow depth of field" />
+        </div>
+      </div>
+
+      <div>
+        <label for="sourceStory">ဇာတ်လမ်းစာသား / Plot / Recap Notes</label>
+        <textarea id="sourceStory" placeholder="ဇာတ်လမ်းအကျဉ်း၊ ဇာတ်ကွက်အဆင့်ဆင့် သို့မဟုတ် Script စာသား အပြည့်အစုံကို ထည့်ပါ..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="generateBtn" class="btn-gold" onclick="runRecapStudio()">🚀 Full Recap Package ထုတ်မည်</button>
+        <button type="button" class="btn-emerald" onclick="exportPackageJson()">⬇ Export JSON</button>
+        <button type="button" class="btn-cyan" onclick="exportScriptTxt()">⬇ Export Script (.txt)</button>
+        <button type="button" class="btn-ghost" onclick="resetStudio()">🗑 ရှင်းမည်</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">၂။ ထွက်လာသော Recap Script & Voiceover</span>
+        <button type="button" class="btn-emerald" style="padding: 6px 12px; font-size: 0.82rem;" onclick="copyActiveTab()">📋 ကူးယူမည်</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" id="tabFullScript" class="tab-btn active" onclick="switchOutputTab('full')">Full Recap Script</button>
+        <button type="button" id="tabVoiceover" class="tab-btn" onclick="switchOutputTab('voice')">Clean Voiceover (TTS)</button>
+        <button type="button" id="tabTitleMeta" class="tab-btn" onclick="switchOutputTab('meta')">Title / Hook / Tags</button>
+      </div>
+
+      <div id="outputDisplay" class="output-box">Recap Script က ဒီနေရာမှာ ပေါ်လာပါမည်။</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">၃။ Scene-by-Scene Image & Video Prompts</span>
+        <button type="button" class="btn-cyan" style="padding: 6px 12px; font-size: 0.82rem;" onclick="copyAllScenePrompts()">📋 Prompts အားလုံး ကူးယူမည်</button>
+      </div>
+      <div id="sceneList" class="scene-grid">
+        <div class="scene-card" style="color: var(--muted);">Scene Prompts များက ဒီနေရာမှာ ပေါ်လာပါမည်။</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">၄။ သိမ်းဆည်းထားသော Recap မှတ်တမ်းများ</span>
+        <button type="button" class="btn-ghost" style="padding: 6px 12px; font-size: 0.82rem;" onclick="clearHistory()">မှတ်တမ်းရှင်းမည်</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">ကူးယူပြီးပါပြီ!</div>
+
+  <script>
+    const STORAGE_KEY = "shadow_x_recap_studio_history_v1";
+    let useBackendApi = false;
+    let currentTab = "full";
+    let lastGeneratedPackage = {
+      fullScript: "",
+      voiceover: "",
+      meta: "",
+      scenes: []
+    };
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function toggleBackendMode() {
+      document.getElementById("apiConfigCard").classList.toggle("hidden");
+    }
+
+    async function testBackendConnection() {
+      const url = document.getElementById("apiUrlInput").value.trim() || "/api/recap";
+      try {
+        const res = await fetch(url, { method: "OPTIONS" });
+        useBackendApi = res.ok || res.status === 405 || res.status === 400;
+        document.getElementById("backendStatus").textContent = useBackendApi ? "MODE: LIVE API" : "MODE: SMART ENGINE";
+        toast(useBackendApi ? "Backend API ချိတ်ဆက်နိုင်ပါသည်!" : "Smart Engine ဆက်သုံးနေပါသည်");
+      } catch {
+        useBackendApi = false;
+        document.getElementById("backendStatus").textContent = "MODE: SMART ENGINE";
+        toast("Backend မရသေးပါ — Smart Engine နဲ့ ဆက်သွားပါမည်");
+      }
+    }
+
+    function loadSampleProject() {
+      document.getElementById("genreTone").value = "suspense_thriller";
+      document.getElementById("targetFormat").value = "tiktok_60s";
+      document.getElementById("characterLock").value = "Young man in dark trench coat, holding a vintage brass key, rain-soaked street";
+      document.getElementById("cameraAspect").value = "9:16 vertical, dramatic tracking shot, moody rim light";
+      document.getElementById("visualStyle").value = "Cinematic neo-noir thriller, wet asphalt reflections, 8k photorealistic";
+      document.getElementById("sourceStory").value =
+        "ည ၁၁ နာရီခွဲမှာ အာရုဏ်ဦးဆိုတဲ့ လူငယ်တစ်ယောက်က ပိတ်ထားတဲ့ ရှေးဟောင်းစာကြည့်တိုက်ရှေ့မှာ ရပ်နေတယ်။ တံခါးသော့ကို ဖွင့်လိုက်တဲ့အခါ အထဲက စားပွဲပေါ်မှာ မီးအိမ်တစ်လုံးက အလိုလို လင်းနေတယ်။ စာအုပ်တစ်အုပ်ကို လှန်ကြည့်လိုက်တဲ့အခါ နောက်စာမျက်နှာတွေမှာ သူ့ရဲ့ ဒီနေ့လုပ်ရပ်တွေကို ကြိုရေးထားတာ တွေ့လိုက်ရတယ်...";
+      runRecapStudio();
+    }
+
+    function resetStudio() {
+      document.getElementById("sourceStory").value = "";
+      document.getElementById("characterLock").value = "";
+      lastGeneratedPackage = { fullScript: "", voiceover: "", meta: "", scenes: [] };
+      document.getElementById("outputDisplay").textContent = "Recap Script က ဒီနေရာမှာ ပေါ်လာပါမည်။";
+      document.getElementById("sceneList").innerHTML = `<div class="scene-card" style="color: var(--muted);">Scene Prompts များက ဒီနေရာမှာ ပေါ်လာပါမည်။</div>`;
+    }
+
+    function splitStoryChunks(text) {
+      const clean = text.replace(/\s+/g, " ").trim();
+      const parts = clean.split(/(?<=[။.!?…])\s+/).filter(Boolean);
+      if (parts.length >= 2) return parts;
+      const mid = Math.ceil(clean.length / 2);
+      return [clean.slice(0, mid).trim(), clean.slice(mid).trim()].filter(Boolean);
+    }
+
+    function buildSmartPackage(input) {
+      const chunks = splitStoryChunks(input.story);
+      const isLong = input.format === "yt_long";
+
+      const toneTemplates = {
+        suspense_thriller: {
+          hook: "ဒီတံခါးကို ဖွင့်လိုက်တဲ့အခါ ဘယ်သူမှ မမျှော်လင့်ထားတဲ့ လျှို့ဝှက်ချက်တစ်ခု ထွက်ပေါ်လာခဲ့တယ်...",
+          twist: "အဆိုးဆုံးကတော့ အဖြစ်အပျက်အားလုံးက အစီအစဉ်တကျ ကြိုတင်ရေးဆွဲထားသလို ဖြစ်နေတာပါပဲ...",
+          cta: "နောက်ဆက်တွဲ လှည့်ကွက်ကို ကြည့်ချင်ရင် Follow/Subscribe လုပ်ပြီး Comment မှာ ဆက်ရေးခဲ့ပါ 👇"
+        },
+        youtuber_hype: {
+          hook: "မင်္ဂလာပါ! ဒီဇာတ်လမ်းက တကယ်ကို ကြည့်လို့ကောင်းတဲ့ Plot Twist ကြီးတစ်ခု ပါဝင်ပါတယ် 🔥",
+          twist: "ဒီနေရာမှာ ဇာတ်လမ်းက အရှိန်အဟုန်နဲ့ ပြောင်းလဲသွားပြီး လုံးဝ ခန့်မှန်းလို့ မရတော့ဘူးဗျာ!",
+          cta: "ကြိုက်ရင် Like & Share လုပ်ပေးပြီး နောက်ထပ် Recap တွေအတွက် စောင့်ကြည့်ပေးပါဦး!"
+        },
+        dark_horror: {
+          hook: "ညအမှောင်ထဲမှာ တစ်ယောက်တည်း ရှိနေတဲ့အချိန် ဒီအသံကို ကြားရရင် ဘယ်လို ခံစားရမလဲ...",
+          twist: "နောက်ကြည့်လိုက်တဲ့အခါ အနောက်မှာ ဘယ်သူမှ မရှိပေမဲ့ ခြေသံက ဆက်ကပ်ပါလာနေတယ်...",
+          cta: "ညဘက် ကြည့်ရဲရင် Save မှတ်ထားပြီး သူငယ်ချင်းကို Tag တွဲပြီး ခြောက်လိုက်ဦး 👀"
+        },
+        emotional_drama: {
+          hook: "နောင်တဆိုတာ နောက်ကျမှ သိရတဲ့အခါ အရာရာက ပြောင်းလဲသွားပြီး ဖြစ်နေတတ်တယ်...",
+          twist: "တိတ်တဆိတ် မျိုသိပ်ထားခဲ့တဲ့ ခံစားချက်တွေက ဒီအချိန်မှာ ပေါက်ကွဲထွက်လာခဲ့တယ်...",
+          cta: "ရင်ထဲ ထိမိတယ်ဆိုရင် Comment မှာ ကိုယ့်ခံစားချက်လေး မျှဝေသွားပါ 🤍"
+        },
+        comedy_roast: {
+          hook: "ဇာတ်လမ်းက အလေးအနက် ဖြစ်နေပေမဲ့ သူတို့ရဲ့ အလွဲတွေကြောင့် ရယ်လိုက်ရတာ 😂",
+          twist: "လုပ်လိုက်သမျှ အကွက်တိုင်းက မျှော်လင့်ထားတာနဲ့ တစ်ခြားစီ ဖြစ်ကုန်တာပဲ...",
+          cta: "ရယ်ရရင် Share လိုက်ပြီး ကိုယ့်အဖွဲ့ထဲက အလွဲဆုံးလူကို Mention ခေါ်လိုက်တော့!"
+        }
+      };
+
+      const tpl = toneTemplates[input.tone] || toneTemplates.youtuber_hype;
+      const bodyChunks = isLong ? chunks : chunks.slice(0, 4);
+
+      const fullScript = [
+        `【 00:00 - HOOK 】`,
+        tpl.hook,
+        ``,
+        `【 STORY PROGRESSION 】`,
+        ...bodyChunks.map((c, idx) => `Scene ${idx + 1}: ${c}`),
+        ``,
+        `【 CLIMAX / TWIST 】`,
+        tpl.twist,
+        ``,
+        `【 OUTRO & CTA 】`,
+        tpl.cta
+      ].join("\n");
+
+      const voiceover = [
+        tpl.hook,
+        ...bodyChunks,
+        tpl.twist,
+        tpl.cta
+      ].join(" ");
+
+      const meta = [
+        `Suggested Title: ${bodyChunks[0].slice(0, 42)}... | Movie Recap`,
+        `Hook Line: ${tpl.hook}`,
+        `Hashtags: #MovieRecap #StoryTime #FilmBreakdown #MyanmarRecap #${input.tone}`
+      ].join("\n\n");
+
+      const charPrefix = input.characterLock ? `${input.characterLock}, ` : "";
+      const scenes = bodyChunks.map((line, i) => ({
+        index: i + 1,
+        narration: line,
+        prompt: `${charPrefix}${line.slice(0, 130)}, ${input.visualStyle}, ${input.cameraAspect}`
+      }));
+
+      return { fullScript, voiceover, meta, scenes };
+    }
+
+    async function runRecapStudio() {
+      const story = document.getElementById("sourceStory").value.trim();
+      if (!story) {
+        alert("ဇာတ်လမ်းစာသားကို အရင် ထည့်ပေးပါ။");
+        return;
+      }
+
+      const payload = {
+        tone: document.getElementById("genreTone").value,
+        format: document.getElementById("targetFormat").value,
+        visualStyle: document.getElementById("visualStyle").value.trim(),
+        characterLock: document.getElementById("characterLock").value.trim(),
+        cameraAspect: document.getElementById("cameraAspect").value.trim(),
+        story
+      };
+
+      const btn = document.getElementById("generateBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Generating...";
+
+      try {
+        let pkg;
+        if (useBackendApi) {
+          const endpoint = document.getElementById("apiUrlInput").value.trim() || "/api/recap";
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("API error");
+          pkg = await res.json();
+        } else {
+          pkg = buildSmartPackage(payload);
+        }
+
+        lastGeneratedPackage = pkg;
+        renderPackage(pkg);
+        saveHistoryEntry(payload, pkg);
+        toast("Recap Package ထုတ်ပြီးပါပြီ!");
+      } catch {
+        const fallbackPkg = buildSmartPackage(payload);
+        lastGeneratedPackage = fallbackPkg;
+        renderPackage(fallbackPkg);
+        saveHistoryEntry(payload, fallbackPkg);
+        toast("Smart Engine ဖြင့် ထုတ်ပြီးပါပြီ!");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Full Recap Package ထုတ်မည်";
+      }
+    }
+
+    function renderPackage(pkg) {
+      switchOutputTab(currentTab);
+      const listEl = document.getElementById("sceneList");
+      if (!pkg.scenes || !pkg.scenes.length) {
+        listEl.innerHTML = `<div class="scene-card" style="color: var(--muted);">Scene Prompts မရှိပါ။</div>`;
+        return;
+      }
+      listEl.innerHTML = pkg.scenes.map(sc => `
+        <div class="scene-card">
+          <div class="scene-meta">
+            <span class="scene-badge">SCENE ${sc.index}</span>
+            <button type="button" class="btn-ghost" style="padding: 4px 10px; font-size: 0.78rem;" onclick="copySinglePrompt(${sc.index - 1})">Copy Prompt</button>
+          </div>
+          <div class="scene-narration">${sc.narration}</div>
+          <div class="scene-prompt">${sc.prompt}</div>
+        </div>
+      `).join("");
+    }
+
+    function switchOutputTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabFullScript").classList.toggle("active", tab === "full");
+      document.getElementById("tabVoiceover").classList.toggle("active", tab === "voice");
+      document.getElementById("tabTitleMeta").classList.toggle("active", tab === "meta");
+
+      const disp = document.getElementById("outputDisplay");
+      if (tab === "full") disp.textContent = lastGeneratedPackage.fullScript || "Recap Script က ဒီနေရာမှာ ပေါ်လာပါမည်။";
+      else if (tab === "voice") disp.textContent = lastGeneratedPackage.voiceover || "Voiceover စာသားက ဒီနေရာမှာ ပေါ်လာပါမည်။";
+      else disp.textContent = lastGeneratedPackage.meta || "Title / Hook / Tags က ဒီနေရာမှာ ပေါ်လာပါမည်။";
+    }
+
+    function copyActiveTab() {
+      const txt = document.getElementById("outputDisplay").textContent || "";
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt).then(() => toast("ကူးယူပြီးပါပြီ!"));
+    }
+
+    function copySinglePrompt(idx) {
+      const sc = lastGeneratedPackage.scenes[idx];
+      if (!sc) return;
+      navigator.clipboard?.writeText(sc.prompt).then(() => toast(`Scene ${sc.index} Prompt ကူးယူပြီးပါပြီ!`));
+    }
+
+    function copyAllScenePrompts() {
+      if (!lastGeneratedPackage.scenes.length) return;
+      const all = lastGeneratedPackage.scenes.map(s => `[Scene ${s.index}] ${s.prompt}`).join("\n\n");
+      navigator.clipboard?.writeText(all).then(() => toast("Scene Prompts အားလုံး ကူးယူပြီးပါပြီ!"));
+    }
+
+    function exportScriptTxt() {
+      const txt = lastGeneratedPackage.fullScript || "";
+      if (!txt) return;
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `movie-recap-script-${Date.now()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportPackageJson() {
+      const blob = new Blob([JSON.stringify(lastGeneratedPackage, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `movie-recap-package-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function saveHistoryEntry(payload, pkg) {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        list.unshift({
+          id: Date.now(),
+          time: new Date().toLocaleTimeString(),
+          tone: payload.tone,
+          format: payload.format,
+          preview: payload.story.slice(0, 60),
+          pkg
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
+        renderHistory();
+      } catch {}
+    }
+
+    function renderHistory() {
+      const el = document.getElementById("historyList");
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
+      if (!list.length) {
+        el.innerHTML = `<div class="history-item" style="color: var(--muted);">သိမ်းထားသော မှတ်တမ်း မရှိသေးပါ။</div>`;
+        return;
+      }
+      el.innerHTML = list.map((item, i) => `
+        <div class="history-item">
+          <div>
+            <strong>${item.tone}</strong> • <span style="color:var(--muted);">${item.time}</span><br/>
+            <span>${item.preview}...</span>
+          </div>
+          <button type="button" class="btn-ghost" style="padding:6px 12px; font-size:0.8rem;" onclick="loadHistoryAt(${i})">ပြန်ဖွင့်မည်</button>
+        </div>
+      `).join("");
+    }
+
+    function loadHistoryAt(index) {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
+      if (list[index] && list[index].pkg) {
+        lastGeneratedPackage = list[index].pkg;
+        renderPackage(lastGeneratedPackage);
+        toast("မှတ်တမ်းကို ပြန်ဖွင့်ပြီးပါပြီ!");
+      }
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+    }
+
+    renderHistory();
+  </script>
+</body>
+</html>
