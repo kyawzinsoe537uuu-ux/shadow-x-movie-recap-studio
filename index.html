@@ -48,12 +48,7 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
     }
 
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
+    .brand-wrap { display: flex; align-items: center; gap: 14px; }
     .app-icon {
       width: 48px;
       height: 48px;
@@ -61,7 +56,6 @@
       flex-shrink: 0;
       box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25);
     }
-
     .brand-title {
       font-size: 1.25rem;
       font-weight: 900;
@@ -83,19 +77,16 @@
       gap: 2px;
     }
     .lang-btn {
-      padding: 5px 11px;
+      padding: 5px 12px;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       border: none;
       border-radius: 999px;
       background: transparent;
       color: var(--muted);
       cursor: pointer;
     }
-    .lang-btn.active {
-      background: var(--gold-soft);
-      color: #fde047;
-    }
+    .lang-btn.active { background: var(--gold-soft); color: #fde047; }
 
     .status-pill {
       font-size: 0.76rem;
@@ -259,7 +250,6 @@
   <div class="app">
     <div class="topbar">
       <div class="brand-wrap">
-        <!-- APP ICON SVG -->
         <svg class="app-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
           <defs>
             <linearGradient id="sxGold" x1="0" y1="0" x2="1" y2="1">
@@ -283,8 +273,8 @@
 
       <div class="pill-row">
         <div class="lang-switch">
-          <button type="button" id="langMy" class="lang-btn active" onclick="setLanguage('my')">🇲🇲 မြန်မာ</button>
-          <button type="button" id="langEn" class="lang-btn" onclick="setLanguage('en')">🇬🇧 English</button>
+          <button type="button" id="langMy" class="lang-btn active" onclick="setLanguage('my')">MY</button>
+          <button type="button" id="langEn" class="lang-btn" onclick="setLanguage('en')">EN</button>
         </div>
         <span id="backendStatus" class="status-pill">MODE: SMART ENGINE</span>
         <button type="button" class="btn-ghost" style="padding:7px 12px; font-size:0.8rem;" onclick="toggleBackendMode()" data-i18n="apiSwitch">⚙ API / Smart</button>
@@ -336,18 +326,18 @@
 
         <div>
           <label for="visualStyle" data-i18n="styleLabel">Visual / Image Style</label>
-          <input id="visualStyle" type="text" value="Cinematic 35mm film grain, dramatic chiaroscuro lighting, photorealistic, 8k" />
+          <input id="visualStyle" type="text" value="TikTok trending AI portrait art, dramatic rim lighting, cinematic depth, 8k" />
         </div>
       </div>
 
       <div class="grid-2" style="margin-bottom: 12px;">
         <div>
-          <label for="characterLock" data-i18n="charLabel">Character Consistency Lock</label>
+          <label for="characterLock" data-i18n="charLabel">Character Consistency Lock (ဇာတ်ကောင် အသွင်အပြင်)</label>
           <input id="characterLock" type="text" placeholder="ဥပမာ - ၂၅ နှစ်အရွယ် အမျိုးသား၊ ဂျင်းဂျာကင်အနက်" />
         </div>
         <div>
           <label for="cameraAspect" data-i18n="camLabel">Aspect Ratio & Camera Motion</label>
-          <input id="cameraAspect" type="text" value="9:16 vertical, slow push-in dolly shot, shallow depth of field" />
+          <input id="cameraAspect" type="text" value="9:16 vertical, slow push-in portrait, glowing rim light" />
         </div>
       </div>
 
@@ -389,10 +379,10 @@
       </div>
     </div>
 
-    <!-- VIDEO STUDIO SECTION -->
+    <!-- VIDEO STUDIO WITH TIKTOK AI CHARACTER ART -->
     <div class="card">
       <div class="card-head">
-        <span class="card-title" data-i18n="secVideoTitle">၄။ Recap Video ထုတ်ရန် (Auto Video Generator .webm)</span>
+        <span class="card-title" data-i18n="secVideoTitle">၄။ Recap Video ထုတ်ရန် (TikTok AI Character Art Video .webm)</span>
         <span id="videoStatus" style="font-size:0.8rem; color:var(--muted);">Ready</span>
       </div>
       <div class="video-stage">
@@ -404,21 +394,25 @@
           <label for="secPerScene" data-i18n="secPerSceneLabel">Scene တစ်ခုချင်းစီ ပြသချိန် (စက္ကန့်)</label>
           <input id="secPerScene" type="number" min="2" max="10" value="3" style="margin-bottom:12px;" />
 
-          <label for="videoTheme" data-i18n="videoThemeLabel">Video Background Theme</label>
-          <select id="videoTheme" style="margin-bottom:14px;">
-            <option value="noir">🎬 Cinematic Noir Gold</option>
-            <option value="crimson">👻 Horror Crimson Dark</option>
-            <option value="cyber">⚡ Neon Cyber Blue</option>
+          <label for="videoTheme" data-i18n="videoThemeLabel">TikTok Trending AI Character Art Style</label>
+          <select id="videoTheme" onchange="drawPreviewFrame(0)" style="margin-bottom:12px;">
+            <option value="vintage_portrait">🎞 Retro Vintage AI Portrait (Warm Gold)</option>
+            <option value="cyber_person">⚡ Neon Cyberpunk AI Figure (Cyan/Pink)</option>
+            <option value="anime_hero">✨ Anime Story AI Character (Sky Glow)</option>
+            <option value="dark_mystery">🕵️ Dark Noir Mystery Figure (Crimson/Shadow)</option>
           </select>
+
+          <label for="customBgImage" data-i18n="customBgLabel">Custom AI Character Photo (Optional)</label>
+          <input id="customBgImage" type="file" accept="image/*" onchange="handleCustomImage(event)" style="margin-bottom:14px;" />
 
           <div class="btn-row" style="margin-top:0;">
             <button type="button" id="renderVideoBtn" class="btn-rose" onclick="generateRecapVideo()" data-i18n="genVideoBtn">🎥 Video ထုတ်မည် (.webm)</button>
-            <a id="downloadVideoLink" class="hidden" download="shadow-x-recap.webm">
+            <a id="downloadVideoLink" class="hidden" download="shadow-x-tiktok-recap.webm">
               <button type="button" class="btn-emerald" data-i18n="dlVideoBtn">⬇ Video Download</button>
             </a>
           </div>
           <p style="font-size:0.82rem; color:var(--muted); margin-top:12px; line-height:1.55;" data-i18n="videoNote">
-            Scene များမှ စာသားနှင့် Caption များကို 9:16 TikTok/Shorts Vertical Video (.webm) အဖြစ် Browser ထဲတွင် တိုက်ရိုက် ဖန်တီးပေးပါမည်။
+            TikTok မှာ ခေတ်စားတဲ့ AI လူပုံစတိုင် (Portrait + Hair/Eyes/Jacket + Neon/Bokeh Glow) နဲ့ Scene Captions တွေကို 9:16 Video (.webm) အဖြစ် ဖန်တီးပေးပါမည်။
           </p>
         </div>
       </div>
@@ -461,12 +455,13 @@
         tabMeta: "Title / Hook / Tags",
         sec3Title: "၃။ Scene-by-Scene Image & Video Prompts",
         copyPromptsBtn: "📋 Prompts အားလုံး ကူးယူမည်",
-        secVideoTitle: "၄။ Recap Video ထုတ်ရန် (Auto Video Generator .webm)",
+        secVideoTitle: "၄။ Recap Video ထုတ်ရန် (TikTok AI Character Art Video .webm)",
         secPerSceneLabel: "Scene တစ်ခုချင်းစီ ပြသချိန် (စက္ကန့်)",
-        videoThemeLabel: "Video Background Theme",
+        videoThemeLabel: "TikTok Trending AI Character Art Style",
+        customBgLabel: "Custom AI Character Photo (Optional)",
         genVideoBtn: "🎥 Video ထုတ်မည် (.webm)",
         dlVideoBtn: "⬇ Video Download",
-        videoNote: "Scene များမှ စာသားနှင့် Caption များကို 9:16 TikTok/Shorts Vertical Video (.webm) အဖြစ် Browser ထဲတွင် တိုက်ရိုက် ဖန်တီးပေးပါမည်။",
+        videoNote: "TikTok မှာ ခေတ်စားတဲ့ AI လူပုံစတိုင် (Portrait + Hair/Eyes/Jacket + Neon/Bokeh Glow) နဲ့ Scene Captions တွေကို 9:16 Video (.webm) အဖြစ် ဖန်တီးပေးပါမည်။",
         sec4Title: "၅။ သိမ်းဆည်းထားသော Recap မှတ်တမ်းများ",
         clearHistBtn: "မှတ်တမ်းရှင်းမည်"
       },
@@ -494,12 +489,13 @@
         tabMeta: "Title / Hook / Tags",
         sec3Title: "3. Scene-by-Scene Image & Video Prompts",
         copyPromptsBtn: "📋 Copy All Prompts",
-        secVideoTitle: "4. Recap Video Studio (Auto Video Generator .webm)",
+        secVideoTitle: "4. Recap Video Studio (TikTok AI Character Art Video .webm)",
         secPerSceneLabel: "Duration per Scene (Seconds)",
-        videoThemeLabel: "Video Background Theme",
+        videoThemeLabel: "TikTok Trending AI Character Art Style",
+        customBgLabel: "Custom AI Character Photo (Optional)",
         genVideoBtn: "🎥 Render Video (.webm)",
         dlVideoBtn: "⬇ Download Video",
-        videoNote: "Directly renders your scenes and captions into a 9:16 TikTok/Shorts vertical video (.webm) inside your browser.",
+        videoNote: "Generates a 9:16 video (.webm) featuring TikTok-style AI character portraits, glowing lighting, and scene captions.",
         sec4Title: "5. Saved Recap History",
         clearHistBtn: "Clear History"
       }
@@ -520,6 +516,23 @@
     let useBackendApi = false;
     let currentTab = "full";
     let lastGeneratedPackage = { fullScript: "", voiceover: "", meta: "", scenes: [] };
+    let uploadedBgImg = null;
+
+    function handleCustomImage(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedBgImg = img;
+          drawPreviewFrame(0);
+          toast("AI Character Photo ထည့်ပြီးပါပြီ!");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -528,9 +541,7 @@
       setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    function toggleBackendMode() {
-      document.getElementById("apiConfigCard").classList.toggle("hidden");
-    }
+    function toggleBackendMode() { document.getElementById("apiConfigCard").classList.toggle("hidden"); }
 
     async function testBackendConnection() {
       const url = document.getElementById("apiUrlInput").value.trim() || "/api/recap";
@@ -549,9 +560,9 @@
     function loadSampleProject() {
       document.getElementById("genreTone").value = "suspense_thriller";
       document.getElementById("targetFormat").value = "tiktok_60s";
-      document.getElementById("characterLock").value = "Young man in dark trench coat, holding a vintage brass key, rain-soaked street";
-      document.getElementById("cameraAspect").value = "9:16 vertical, dramatic tracking shot, moody rim light";
-      document.getElementById("visualStyle").value = "Cinematic neo-noir thriller, wet asphalt reflections, 8k photorealistic";
+      document.getElementById("characterLock").value = "TikTok AI character, stylish messy dark hair, glowing eyes, leather jacket";
+      document.getElementById("cameraAspect").value = "9:16 vertical, slow push-in portrait, glowing rim light";
+      document.getElementById("visualStyle").value = "TikTok trending AI portrait art, dramatic rim lighting, cinematic depth, 8k";
       document.getElementById("sourceStory").value =
         "ည ၁၁ နာရီခွဲမှာ အာရုဏ်ဦးဆိုတဲ့ လူငယ်တစ်ယောက်က ပိတ်ထားတဲ့ ရှေးဟောင်းစာကြည့်တိုက်ရှေ့မှာ ရပ်နေတယ်။ တံခါးသော့ကို ဖွင့်လိုက်တဲ့အခါ အထဲက စားပွဲပေါ်မှာ မီးအိမ်တစ်လုံးက အလိုလို လင်းနေတယ်။ စာအုပ်တစ်အုပ်ကို လှန်ကြည့်လိုက်တဲ့အခါ နောက်စာမျက်နှာတွေမှာ သူ့ရဲ့ ဒီနေ့လုပ်ရပ်တွေကို ကြိုရေးထားတာ တွေ့လိုက်ရတယ်...";
       runRecapStudio();
@@ -562,7 +573,8 @@
       document.getElementById("characterLock").value = "";
       lastGeneratedPackage = { fullScript: "", voiceover: "", meta: "", scenes: [] };
       document.getElementById("outputDisplay").textContent = "Recap Script က ဒီနေရာမှာ ပေါ်လာပါမည်။";
-      document.getElementById("sceneList").innerHTML = `<div class="scene-card" style="color: var(--muted);">Scene Prompts များက ဒီနေရာမှာ ပေါ်လာပါမည်။</div>`;
+      document.getElementById("sceneList").innerHTML = `<div class="scene-card" style="color: var(--muted);">Scene Prompts များ မရှိပါ။</div>`;
+      drawPreviewFrame(0);
     }
 
     function splitStoryChunks(text) {
@@ -684,7 +696,7 @@
       switchOutputTab(currentTab);
       const listEl = document.getElementById("sceneList");
       if (!pkg.scenes || !pkg.scenes.length) {
-        listEl.innerHTML = `<div class="scene-card" style="color: var(--muted);">Scene Prompts မရှိပါ။</div>`;
+        listEl.innerHTML = `<div class="scene-card" style="color: var(--muted);">Scene Prompts များ မရှိပါ။</div>`;
         return;
       }
       listEl.innerHTML = pkg.scenes.map(sc => `
@@ -716,53 +728,150 @@
       if (line.trim()) ctx.fillText(line.trim(), x, yy);
     }
 
+    // TikTok Trending AI Character Portrait Renderer
+    function drawTikTokAiCharacterArt(ctx, w, h, sceneIdx, theme) {
+      if (uploadedBgImg) {
+        const scale = Math.max(w / uploadedBgImg.width, h / uploadedBgImg.height);
+        const iw = uploadedBgImg.width * scale;
+        const ih = uploadedBgImg.height * scale;
+        ctx.drawImage(uploadedBgImg, (w - iw) / 2, (h - ih) / 2, iw, ih);
+        ctx.fillStyle = "rgba(5, 8, 15, 0.45)";
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
+
+      const palettes = {
+        vintage_portrait: { bg1: "#2b1d0e", bg2: "#0d0905", rim: "#fbbf24", hair: "#1a110a", skin: "#e6b88a", eye: "#fde68a", coat: "#3b2314" },
+        cyber_person: { bg1: "#091b38", bg2: "#050712", rim: "#38bdf8", hair: "#0f172a", skin: "#cbd5e1", eye: "#22d3ee", coat: "#1e1b4b" },
+        anime_hero: { bg1: "#13294b", bg2: "#070b14", rim: "#93c5fd", hair: "#1e293b", skin: "#fde2c4", eye: "#38bdf8", coat: "#1d4ed8" },
+        dark_mystery: { bg1: "#2a0814", bg2: "#070407", rim: "#fb7185", hair: "#12070c", skin: "#d4a5a5", eye: "#f43f5e", coat: "#1f0b14" }
+      };
+      const p = palettes[theme] || palettes.vintage_portrait;
+
+      // Background Gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, p.bg1);
+      bg.addColorStop(1, p.bg2);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Glowing Aura & Bokeh Orbs
+      const cx = w / 2;
+      const headY = h * 0.44;
+      const aura = ctx.createRadialGradient(cx, headY, 30, cx, headY, 310);
+      aura.addColorStop(0, p.rim + "66");
+      aura.addColorStop(1, "transparent");
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(cx, headY, 310, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bokehPts = [
+        [140, 320, 26], [580, 360, 34], [190, 650, 20], [540, 620, 28]
+      ];
+      bokehPts.forEach(([bx, by, br], idx) => {
+        ctx.fillStyle = (idx % 2 === 0 ? p.rim : "#ffffff") + "22";
+        ctx.beginPath();
+        ctx.arc(bx, by + ((sceneIdx * 12) % 25), br, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Shoulders & Stylized Jacket / Collar
+      ctx.fillStyle = p.coat;
+      ctx.beginPath();
+      ctx.moveTo(cx - 210, h * 0.72);
+      ctx.quadraticCurveTo(cx - 170, headY + 115, cx, headY + 125);
+      ctx.quadraticCurveTo(cx + 170, headY + 115, cx + 210, h * 0.72);
+      ctx.lineTo(cx + 230, h);
+      ctx.lineTo(cx - 230, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Rim Light Stroke on Shoulders
+      ctx.strokeStyle = p.rim;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(cx - 205, h * 0.71);
+      ctx.quadraticCurveTo(cx - 165, headY + 115, cx - 65, headY + 122);
+      ctx.stroke();
+
+      // Stylized AI Portrait Face
+      ctx.fillStyle = p.skin;
+      ctx.beginPath();
+      ctx.ellipse(cx, headY, 92, 118, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Shading on Right Side of Face
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.beginPath();
+      ctx.ellipse(cx + 28, headY, 64, 114, 0, -Math.PI / 2, Math.PI / 2);
+      ctx.fill();
+
+      // Glowing AI Eyes
+      const eyeOffset = ((sceneIdx % 3) - 1) * 6;
+      [-34, 34].forEach(ex => {
+        ctx.fillStyle = "#090d16";
+        ctx.beginPath();
+        ctx.ellipse(cx + ex + eyeOffset, headY - 8, 17, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = p.eye;
+        ctx.beginPath();
+        ctx.arc(cx + ex + eyeOffset, headY - 8, 6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Hair / Bangs
+      ctx.fillStyle = p.hair;
+      ctx.beginPath();
+      ctx.moveTo(cx - 102, headY - 25);
+      ctx.quadraticCurveTo(cx - 95, headY - 155, cx + 8, headY - 150);
+      ctx.quadraticCurveTo(cx + 110, headY - 148, cx + 102, headY - 20);
+      ctx.lineTo(cx + 82, headY - 68);
+      ctx.lineTo(cx + 35, headY - 40);
+      ctx.lineTo(cx - 10, headY - 72);
+      ctx.lineTo(cx - 58, headY - 38);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     function drawPreviewFrame(sceneIdx = 0) {
       const canvas = document.getElementById("videoCanvas");
       const ctx = canvas.getContext("2d");
       const theme = document.getElementById("videoTheme").value;
       const scenes = lastGeneratedPackage.scenes || [];
-      const sc = scenes[sceneIdx] || { index: 1, narration: "SHADOW X • AI Movie Recap Pro Studio" };
+      const sc = scenes[sceneIdx] || { index: 1, narration: "SHADOW X • TikTok AI Recap Studio" };
 
-      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      if (theme === "crimson") {
-        grad.addColorStop(0, "#240710");
-        grad.addColorStop(1, "#090407");
-      } else if (theme === "cyber") {
-        grad.addColorStop(0, "#061b33");
-        grad.addColorStop(1, "#050914");
-      } else {
-        grad.addColorStop(0, "#1c190f");
-        grad.addColorStop(1, "#07090e");
-      }
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      drawTikTokAiCharacterArt(ctx, canvas.width, canvas.height, sceneIdx, theme);
 
-      // Decorative film bars
+      // Cinema Bars
       ctx.fillStyle = "#000000";
-      ctx.fillRect(0, 0, canvas.width, 90);
-      ctx.fillRect(0, canvas.height - 90, canvas.width, 90);
+      ctx.fillRect(0, 0, canvas.width, 80);
+      ctx.fillRect(0, canvas.height - 80, canvas.width, 80);
 
-      // Header badge
-      ctx.fillStyle = "#eab308";
-      ctx.font = "bold 30px sans-serif";
+      // Top Header
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 28px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("SHADOW X • RECAP", canvas.width / 2, 165);
+      ctx.fillText("SHADOW X • AI PORTRAIT RECAP", canvas.width / 2, 142);
 
-      ctx.fillStyle = "rgba(56,189,248,0.22)";
-      ctx.fillRect(canvas.width / 2 - 90, 210, 180, 48);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+      ctx.fillRect(canvas.width / 2 - 95, 174, 190, 42);
       ctx.fillStyle = "#7dd3fc";
-      ctx.font = "bold 24px sans-serif";
-      ctx.fillText(`SCENE ${sc.index}`, canvas.width / 2, 243);
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText(`SCENE ${sc.index}`, canvas.width / 2, 203);
 
-      // Narration Caption
+      // Caption Box
+      ctx.fillStyle = "rgba(5, 8, 15, 0.82)";
+      ctx.fillRect(42, 860, canvas.width - 84, 230);
+
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 34px sans-serif";
-      wrapCanvasText(ctx, sc.narration, canvas.width / 2, 520, 610, 56);
+      ctx.font = "bold 32px sans-serif";
+      wrapCanvasText(ctx, sc.narration, canvas.width / 2, 922, canvas.width - 130, 50);
 
-      // Footer tag
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "22px sans-serif";
-      ctx.fillText("AI Movie Recap Pro Studio", canvas.width / 2, canvas.height - 140);
+      ctx.font = "21px sans-serif";
+      ctx.fillText("SHADOW X • AI Movie Recap Studio", canvas.width / 2, canvas.height - 118);
     }
 
     async function generateRecapVideo() {
