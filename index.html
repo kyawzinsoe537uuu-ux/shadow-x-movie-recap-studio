@@ -267,7 +267,7 @@
         </svg>
         <div>
           <div class="brand-title">SHADOW X • AI Movie Recap Pro Studio</div>
-          <div class="brand-sub" data-i18n="subtitle">Prompt-Driven Cast & Outfit Engine + Scene Prompts + Video Export</div>
+          <div class="brand-sub" data-i18n="subtitle">Context-Aware Outfit & Full Background Engine + Video Export</div>
         </div>
       </div>
 
@@ -299,7 +299,7 @@
 
     <div class="card">
       <div class="card-head">
-        <span class="card-title" data-i18n="sec1Title">၁။ ဇာတ်လမ်း၊ ဇာတ်ကောင်အရေအတွက်/အဝတ်အစားနှင့် နောက်ခံ</span>
+        <span class="card-title" data-i18n="sec1Title">၁။ Prompt အခြေအနေအလိုက် အဝတ်အစား၊ နောက်ခံအစုံနှင့် ဇာတ်လမ်း</span>
         <button type="button" class="btn-ghost" onclick="loadSampleProject()" data-i18n="sampleBtn">🎬 နမူနာ ပရောဂျက်ထည့်မည်</button>
       </div>
 
@@ -325,19 +325,19 @@
         </div>
 
         <div>
-          <label for="visualStyle" data-i18n="styleLabel">Prompt / Outfit / Background Rules</label>
-          <input id="visualStyle" type="text" value="4 characters poster, black suit and white dress, pagoda town background, 8k" oninput="drawPreviewFrame(0)" />
+          <label for="visualStyle" data-i18n="styleLabel">Situation / Outfit / Full Background Prompt</label>
+          <input id="visualStyle" type="text" value="4 human drama cast, black suit and white dress, blooming flower garden & archway" oninput="drawPreviewFrame(0)" />
         </div>
       </div>
 
       <div class="grid-2" style="margin-bottom: 12px;">
         <div>
-          <label for="characterLock" data-i18n="charLabel">Character Count & Outfit Prompt (လူအရေအတွက် + အဝတ်အစား)</label>
-          <input id="characterLock" type="text" value="2 leads + 2 background cast, black suit & white nurse uniform" oninput="drawPreviewFrame(0)" />
+          <label for="characterLock" data-i18n="charLabel">Outfit & Cast Condition Prompt (အဝတ်အစား + ဇာတ်ကောင်)</label>
+          <input id="characterLock" type="text" value="4 cast, man in black suit, woman in white dress, older couple behind" oninput="drawPreviewFrame(0)" />
         </div>
         <div>
-          <label for="cameraAspect" data-i18n="camLabel">Background & Camera Framing (နောက်ခံရှုခင်း)</label>
-          <input id="cameraAspect" type="text" value="9:16 vertical, cherry blossom & pagoda town background" oninput="drawPreviewFrame(0)" />
+          <label for="cameraAspect" data-i18n="camLabel">Full Background Prompt (နောက်ခံအစုံ)</label>
+          <input id="cameraAspect" type="text" value="flower arch garden, warm sunlight bokeh, 9:16 vertical" oninput="drawPreviewFrame(0)" />
         </div>
       </div>
 
@@ -379,10 +379,10 @@
       </div>
     </div>
 
-    <!-- VIDEO STUDIO WITH PROMPT-DRIVEN CAST, OUTFITS & BACKGROUNDS -->
+    <!-- VIDEO STUDIO WITH CONTEXT-AWARE OUTFITS & FULL BACKGROUNDS -->
     <div class="card">
       <div class="card-head">
-        <span class="card-title" data-i18n="secVideoTitle">၄။ Recap Video ထုတ်ရန် (Prompt-Matched Cast & Scene Video .webm)</span>
+        <span class="card-title" data-i18n="secVideoTitle">၄။ Recap Video ထုတ်ရန် (Dynamic Outfit & Full Background .webm)</span>
         <span id="videoStatus" style="font-size:0.8rem; color:var(--muted);">Ready</span>
       </div>
       <div class="video-stage">
@@ -397,15 +397,16 @@
           <label for="secPerScene" data-i18n="secPerSceneLabel">Scene တစ်ခုချင်းစီ ပြသချိန် (စက္ကန့်)</label>
           <input id="secPerScene" type="number" min="2" max="10" value="3" style="margin-bottom:12px;" />
 
-          <label for="videoTheme" data-i18n="videoThemeLabel">Scene Layout Mode (Auto-Reads Prompt)</label>
+          <label for="videoTheme" data-i18n="videoThemeLabel">Prompt Matching Mode</label>
           <select id="videoTheme" onchange="drawPreviewFrame(0)" style="margin-bottom:12px;">
-            <option value="auto_prompt">✨ Auto Prompt Match (လူဦးရေ + အဝတ်အစား + နောက်ခံ)</option>
-            <option value="drama_poster">🎭 Drama Cast Poster (မင်းသား/မင်းသမီး + နောက်ခံ)</option>
-            <option value="character_world">🍎 Character + Pagoda/Town World (ဇာတ်ကောင် + ရှုခင်း)</option>
+            <option value="context_auto">✨ Context Auto Match (Prompt ကြည့်ပြီး အဝတ်အစား + နောက်ခံ ပြောင်းမည်)</option>
+            <option value="garden_drama">🌹 Garden Drama Cast (ပန်းဥယျာဉ် + Suit/Dress)</option>
+            <option value="pagoda_world">🏯 Pagoda & Town Scene (စေတီ/ရွာ နောက်ခံအစုံ)</option>
+            <option value="night_city">🌃 Night City Scene (ညမြို့ရှုခင်း + Neon)</option>
           </select>
 
           <label for="customBgImage" data-i18n="customBgLabel">Custom Image Upload (Optional)</label>
-          <input id="customBgImage" type="file" accept="image/*" onchange="handleCustomImage(event)" style="margin-bottom:14px;" />
+          <input id="customBgImage" type="file" accept="image/*" onchange="handleCustomImage(event)" style="margin-bottom:12px;" />
 
           <div class="btn-row" style="margin-top:0;">
             <button type="button" id="renderVideoBtn" class="btn-rose" onclick="generateRecapVideo()" data-i18n="genVideoBtn">🎥 Video ထုတ်မည် (.webm)</button>
@@ -414,7 +415,7 @@
             </a>
           </div>
           <p style="font-size:0.82rem; color:var(--muted); margin-top:12px; line-height:1.55;" data-i18n="videoNote">
-            Prompt ထဲက လူဦးရေ (၁၊ ၂၊ ၄ ယောက်/အုပ်)၊ အဝတ်အစား (suit, nurse, red/white/blue/gold) နဲ့ နောက်ခံ (pagoda, blossoms, city, night) အလိုက် ပုံကို ပြောင်းဆွဲပြီး 9:16 Video (.webm) ထုတ်ပေးပါမည်။
+            Prompt ထဲက အခြေအနေအလိုက် ဝတ်စုံ (suit, dress, casual, traditional, red/blue/gold/white) နဲ့ နောက်ခံအစုံ (garden, pagoda, night city, room) ကို ပြောင်းဆွဲပြီး 9:16 Video (.webm) ထုတ်ပေးပါမည်။
           </p>
         </div>
       </div>
@@ -434,19 +435,19 @@
   <script>
     const I18N = {
       my: {
-        subtitle: "Prompt-Driven Cast & Outfit Engine + Scene Prompts + Video Export",
+        subtitle: "Context-Aware Outfit & Full Background Engine + Video Export",
         apiSwitch: "⚙ API / Smart",
         apiSettings: "Backend Endpoint Settings (Flask + Gemini API)",
         apiUrlLabel: "Backend URL (/api/recap)",
         testConn: "Connection စစ်မည်",
         closeBtn: "ပိတ်မည်",
-        sec1Title: "၁။ ဇာတ်လမ်း၊ ဇာတ်ကောင်အရေအတွက်/အဝတ်အစားနှင့် နောက်ခံ",
+        sec1Title: "၁။ Prompt အခြေအနေအလိုက် အဝတ်အစား၊ နောက်ခံအစုံနှင့် ဇာတ်လမ်း",
         sampleBtn: "🎬 နမူနာ ပရောဂျက်ထည့်မည်",
         toneLabel: "Recap Tone & Style",
         formatLabel: "Platform & Length",
-        styleLabel: "Prompt / Outfit / Background Rules",
-        charLabel: "Character Count & Outfit Prompt (လူအရေအတွက် + အဝတ်အစား)",
-        camLabel: "Background & Camera Framing (နောက်ခံရှုခင်း)",
+        styleLabel: "Situation / Outfit / Full Background Prompt",
+        charLabel: "Outfit & Cast Condition Prompt (အဝတ်အစား + ဇာတ်ကောင်)",
+        camLabel: "Full Background Prompt (နောက်ခံအစုံ)",
         storyLabel: "ဇာတ်လမ်းစာသား / Plot / Recap Notes",
         genBtn: "🚀 Full Recap Package ထုတ်မည်",
         clearBtn: "🗑 ရှင်းမည်",
@@ -457,31 +458,31 @@
         tabMeta: "Title / Hook / Tags",
         sec3Title: "၃။ Scene-by-Scene Image & Video Prompts",
         copyPromptsBtn: "📋 Prompts အားလုံး ကူးယူမည်",
-        secVideoTitle: "၄။ Recap Video ထုတ်ရန် (Prompt-Matched Cast & Scene Video .webm)",
+        secVideoTitle: "၄။ Recap Video ထုတ်ရန် (Dynamic Outfit & Full Background .webm)",
         posterTitleLabel: "Story Title Banner (အောက်ခြေ ခေါင်းစဉ်စာသား)",
         secPerSceneLabel: "Scene တစ်ခုချင်းစီ ပြသချိန် (စက္ကန့်)",
-        videoThemeLabel: "Scene Layout Mode (Auto-Reads Prompt)",
+        videoThemeLabel: "Prompt Matching Mode",
         customBgLabel: "Custom Image Upload (Optional)",
         genVideoBtn: "🎥 Video ထုတ်မည် (.webm)",
         dlVideoBtn: "⬇ Video Download",
-        videoNote: "Prompt ထဲက လူဦးရေ (၁၊ ၂၊ ၄ ယောက်/အုပ်)၊ အဝတ်အစား (suit, nurse, red/white/blue/gold) နဲ့ နောက်ခံ (pagoda, blossoms, city, night) အလိုက် ပုံကို ပြောင်းဆွဲပြီး 9:16 Video (.webm) ထုတ်ပေးပါမည်။",
+        videoNote: "Prompt ထဲက အခြေအနေအလိုက် ဝတ်စုံ (suit, dress, casual, traditional, red/blue/gold/white) နဲ့ နောက်ခံအစုံ (garden, pagoda, night city, room) ကို ပြောင်းဆွဲပြီး 9:16 Video (.webm) ထုတ်ပေးပါမည်။",
         sec4Title: "၅။ သိမ်းဆည်းထားသော Recap မှတ်တမ်းများ",
         clearHistBtn: "မှတ်တမ်းရှင်းမည်"
       },
       en: {
-        subtitle: "Prompt-Driven Cast & Outfit Engine + Scene Prompts + Video Export",
+        subtitle: "Context-Aware Outfit & Full Background Engine + Video Export",
         apiSwitch: "⚙ API / Smart",
         apiSettings: "Backend Endpoint Settings (Flask + Gemini API)",
         apiUrlLabel: "Backend URL (/api/recap)",
         testConn: "Test Connection",
         closeBtn: "Close",
-        sec1Title: "1. Story, Cast Count, Outfits & Background Prompt",
+        sec1Title: "1. Situation, Outfits, Full Background & Story",
         sampleBtn: "🎬 Load Sample Project",
         toneLabel: "Recap Tone & Style",
         formatLabel: "Platform & Length",
-        styleLabel: "Prompt / Outfit / Background Rules",
-        charLabel: "Character Count & Outfit Prompt",
-        camLabel: "Background & Camera Framing",
+        styleLabel: "Situation / Outfit / Full Background Prompt",
+        charLabel: "Outfit & Cast Condition Prompt",
+        camLabel: "Full Background Prompt",
         storyLabel: "Story Plot / Recap Notes",
         genBtn: "🚀 Generate Full Recap Package",
         clearBtn: "🗑 Clear",
@@ -492,14 +493,14 @@
         tabMeta: "Title / Hook / Tags",
         sec3Title: "3. Scene-by-Scene Image & Video Prompts",
         copyPromptsBtn: "📋 Copy All Prompts",
-        secVideoTitle: "4. Recap Video Studio (Prompt-Matched Cast & Scene Video .webm)",
+        secVideoTitle: "4. Recap Video Studio (Dynamic Outfit & Full Background .webm)",
         posterTitleLabel: "Story Title Banner",
         secPerSceneLabel: "Duration per Scene (Seconds)",
-        videoThemeLabel: "Scene Layout Mode (Auto-Reads Prompt)",
+        videoThemeLabel: "Prompt Matching Mode",
         customBgLabel: "Custom Image Upload (Optional)",
         genVideoBtn: "🎥 Render Video (.webm)",
         dlVideoBtn: "⬇ Download Video",
-        videoNote: "Dynamically adjusts cast count, outfits, and backgrounds from your prompt text into a 9:16 video (.webm).",
+        videoNote: "Adapts outfits and full backgrounds from your prompt context into a 9:16 video (.webm).",
         sec4Title: "5. Saved Recap History",
         clearHistBtn: "Clear History"
       }
@@ -565,11 +566,11 @@
       document.getElementById("genreTone").value = "emotional_drama";
       document.getElementById("targetFormat").value = "tiktok_60s";
       document.getElementById("posterTitleInput").value = "အချစ်ကံကြမ္မာ • STORY";
-      document.getElementById("characterLock").value = "2 leads + 2 background cast, black suit & white nurse uniform";
-      document.getElementById("cameraAspect").value = "9:16 vertical, cherry blossom & pagoda town background";
-      document.getElementById("visualStyle").value = "4 characters poster, black suit and white dress, pagoda town background, 8k";
+      document.getElementById("characterLock").value = "4 cast, man in black suit, woman in white dress, older couple behind";
+      document.getElementById("cameraAspect").value = "flower arch garden, warm sunlight bokeh, 9:16 vertical";
+      document.getElementById("visualStyle").value = "4 human drama cast, black suit and white dress, blooming flower garden & archway";
       document.getElementById("sourceStory").value =
-        "သူနာပြုအဖြစ် အလုပ်စဝင်တဲ့ နေ့မှာပဲ ထူးခြားတဲ့ ဇာတ်လမ်းလေးတစ်ခု စတင်ခဲ့တယ်။ တစ်ဖက်မှာလည်း လျှို့ဝှက်ချက်တွေ ရှိနေတဲ့ မိသားစုကြားက အချစ်ဇာတ်လမ်းလေး ဖြစ်လာတယ်။ နောက်ဆုံးမှာ ဘယ်လို လှည့်ကွက်တွေ ဖြစ်လာမလဲ...";
+        "မမျှော်လင့်ဘဲ ပြန်ဆုံတွေ့ခဲ့ရတဲ့ လူငယ်နှစ်ယောက်ရဲ့ ဇာတ်လမ်းလေး စတင်ခဲ့တယ်။ မိသားစု လျှို့ဝှက်ချက်တွေကြားမှာ သူတို့နှစ်ယောက် ဘယ်လို ဆက်ဖြစ်လာမလဲ...";
       runRecapStudio();
     }
 
@@ -732,136 +733,235 @@
       if (line.trim()) ctx.fillText(line.trim(), x, yy);
     }
 
-    function parsePromptSpecs(fullPromptText, sceneObj) {
-      const combined = `${fullPromptText} ${sceneObj?.prompt || ""} ${sceneObj?.narration || ""}`.toLowerCase();
+    function analyzeSituationPrompt(promptAll, sceneObj) {
+      const txt = `${promptAll} ${sceneObj?.prompt || ""} ${sceneObj?.narration || ""}`.toLowerCase();
 
-      // Detect outfit colors / styles from prompt
-      let suitColor = "#111827";
-      let shirtColor = "#f8fafc";
-      let isNurse = false;
-      let isFruitCharacter = false;
+      // Outfit detection based on situation
+      let leadMaleSuit = "#111827";
+      let leadMaleShirt = "#ffffff";
+      let leadFemaleDress = "#ffffff";
+      let bgMaleSuit = "#1e3a8a";
+      let bgFemaleDress = "#881337";
 
-      if (combined.includes("nurse") || combined.includes("သူနာပြု")) {
-        isNurse = true;
-        suitColor = "#991b1b";
-        shirtColor = "#ffffff";
-      }
-      if (combined.includes("apple") || combined.includes("cherry") || combined.includes("fruit") || combined.includes("ချယ်ရီ")) {
-        isFruitCharacter = true;
-      }
-      if (combined.includes("white suit") || combined.includes("white dress") || combined.includes("အဖြူ")) {
-        suitColor = "#f1f5f9";
-      }
-      if (combined.includes("red") || combined.includes("အနီ")) {
-        suitColor = "#b91c1c";
-      }
-      if (combined.includes("blue") || combined.includes("royal") || combined.includes("အပြာ")) {
-        suitColor = "#1d4ed8";
-      }
-      if (combined.includes("gold") || combined.includes("ရွှေ")) {
-        shirtColor = "#fde047";
+      if (txt.includes("red") || txt.includes("အနီ") || txt.includes("crimson")) {
+        leadFemaleDress = "#be123c";
+        bgFemaleDress = "#9f1239";
+      } else if (txt.includes("blue") || txt.includes("royal") || txt.includes("အပြာ")) {
+        leadMaleSuit = "#1d4ed8";
+        leadFemaleDress = "#dbeafe";
+      } else if (txt.includes("gold") || txt.includes("ရွှေ") || txt.includes("traditional") || txt.includes("မြန်မာ")) {
+        leadMaleSuit = "#78350f";
+        leadMaleShirt = "#fde68a";
+        leadFemaleDress = "#fef3c7";
+        bgFemaleDress = "#7c2d12";
+      } else if (txt.includes("casual") || txt.includes("hoodie") || txt.includes("jacket") || txt.includes("လမ်း")) {
+        leadMaleSuit = "#334155";
+        leadMaleShirt = "#e2e8f0";
+        leadFemaleDress = "#f1f5f9";
+        bgMaleSuit = "#475569";
       }
 
-      // Detect cast count from prompt numbers/words
-      let castCount = 2;
-      if (/\b(1|one|single|solo)\b/.test(combined) || combined.includes("၁ ယောက်") || combined.includes("တစ်ယောက်")) {
+      // Cast count detection
+      let castCount = 4;
+      if (/\b(1|one|solo|single)\b/.test(txt) || txt.includes("၁ ယောက်") || txt.includes("တစ်ယောက်")) {
         castCount = 1;
-      } else if (/\b(3|three)\b/.test(combined) || combined.includes("၃ ယောက်")) {
+      } else if (/\b(2|two|couple)\b/.test(txt) || txt.includes("၂ ယောက်") || txt.includes("နှစ်ယောက်")) {
+        castCount = 2;
+      } else if (/\b(3|three)\b/.test(txt) || txt.includes("၃ ယောက်")) {
         castCount = 3;
-      } else if (/\b(4|four|cast|group|crowd)\b/.test(combined) || combined.includes("၄ ယောက်") || combined.includes("အများ")) {
-        castCount = 4;
       }
 
-      // Detect background scene from prompt
-      let bgMode = "drama";
-      if (combined.includes("pagoda") || combined.includes("stupa") || combined.includes("clinic") || combined.includes("စေတီ") || combined.includes("ဆေးရုံ")) {
-        bgMode = "pagoda_town";
-      } else if (combined.includes("night") || combined.includes("neon") || combined.includes("dark") || combined.includes("ည")) {
-        bgMode = "night_neon";
+      // Background environment detection
+      let bgType = "garden";
+      if (txt.includes("pagoda") || txt.includes("stupa") || txt.includes("temple") || txt.includes("village") || txt.includes("စေတီ") || txt.includes("ရွာ")) {
+        bgType = "pagoda";
+      } else if (txt.includes("night") || txt.includes("neon") || txt.includes("city") || txt.includes("ည") || txt.includes("မြို့")) {
+        bgType = "night_city";
+      } else if (txt.includes("room") || txt.includes("indoor") || txt.includes("house") || txt.includes("office") || txt.includes("အခန်း") || txt.includes("အိမ်")) {
+        bgType = "indoor";
       }
 
-      return { suitColor, shirtColor, isNurse, isFruitCharacter, castCount, bgMode };
+      return { castCount, bgType, leadMaleSuit, leadMaleShirt, leadFemaleDress, bgMaleSuit, bgFemaleDress };
     }
 
-    function draw3DPerson(ctx, x, y, scale, options = {}) {
+    function drawFullBackground(ctx, w, h, bgType, sceneIdx) {
+      if (bgType === "pagoda") {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+        sky.addColorStop(0, "#38bdf8");
+        sky.addColorStop(0.6, "#bae6fd");
+        sky.addColorStop(1, "#fef08a");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h * 0.72);
+
+        // Trees on sides
+        ctx.fillStyle = "#15803d";
+        [80, 640].forEach(tx => {
+          ctx.beginPath();
+          ctx.arc(tx, h * 0.44, 110, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Stupas / Pagodas
+        ctx.fillStyle = "#facc15";
+        [150, 560].forEach((px, idx) => {
+          ctx.save();
+          ctx.translate(px, h * 0.54);
+          ctx.scale(idx === 0 ? 1 : 0.85, idx === 0 ? 1 : 0.85);
+          ctx.beginPath();
+          ctx.moveTo(-50, 0);
+          ctx.lineTo(0, -145);
+          ctx.lineTo(50, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillRect(-10, -172, 20, 28);
+          ctx.restore();
+        });
+
+        // Ground & Path
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(0, h * 0.56, w, h * 0.44);
+      } else if (bgType === "night_city") {
+        const night = ctx.createLinearGradient(0, 0, 0, h);
+        night.addColorStop(0, "#090d1e");
+        night.addColorStop(0.55, "#1e1b4b");
+        night.addColorStop(1, "#05070e");
+        ctx.fillStyle = night;
+        ctx.fillRect(0, 0, w, h);
+
+        // City Skyline & Windows
+        const towers = [[20, 340, 120], [150, 420, 140], [300, 310, 130], [440, 450, 150], [595, 360, 115]];
+        towers.forEach(([tx, ty, tw]) => {
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(tx, ty, tw, h - ty);
+          ctx.fillStyle = "#fde04788";
+          for (let wy = ty + 24; wy < h - 220; wy += 36) {
+            for (let wx = tx + 16; wx < tx + tw - 24; wx += 28) {
+              if ((wx + wy + sceneIdx) % 3 === 0) ctx.fillRect(wx, wy, 12, 16);
+            }
+          }
+        });
+      } else if (bgType === "indoor") {
+        const wall = ctx.createLinearGradient(0, 0, 0, h);
+        wall.addColorStop(0, "#3b281c");
+        wall.addColorStop(0.65, "#241710");
+        wall.addColorStop(1, "#120b08");
+        ctx.fillStyle = wall;
+        ctx.fillRect(0, 0, w, h);
+
+        // Warm Window Glow
+        ctx.fillStyle = "#fef3c755";
+        ctx.fillRect(190, 180, 340, 260);
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 10;
+        ctx.strokeRect(190, 180, 340, 260);
+      } else {
+        // Full Garden & Flower Archway Backdrop
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, "#fef9c3");
+        grad.addColorStop(0.45, "#fce7f3");
+        grad.addColorStop(1, "#271224");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Lush Foliage & Flower Arch
+        ctx.fillStyle = "#4d7c0f66";
+        ctx.beginPath();
+        ctx.arc(90, 220, 170, 0, Math.PI * 2);
+        ctx.arc(630, 230, 180, 0, Math.PI * 2);
+        ctx.fill();
+
+        const blooms = [
+          [75, 160, 22, "#fda4af"], [120, 210, 18, "#fde68a"], [165, 150, 20, "#fbcfe8"],
+          [555, 160, 22, "#fde68a"], [605, 215, 19, "#fda4af"], [650, 155, 21, "#f9a8d4"],
+          [85, 520, 26, "#fda4af"], [635, 530, 26, "#fde68a"]
+        ];
+        blooms.forEach(([bx, by, br, bc], i) => {
+          ctx.fillStyle = bc;
+          ctx.beginPath();
+          ctx.arc(bx, by + ((sceneIdx * 8) % 16 - 8), br + (i % 2) * 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
+    function drawHumanCastMember(ctx, x, y, scale, opts = {}) {
       const {
-        skin = "#f3c6a5",
-        hair = "#1e1b2e",
-        suit = "#1e293b",
-        shirt = "#f8fafc",
-        accent = "#fbbf24",
+        skin = "#f1c29b",
+        shadow = "#d89c70",
+        hair = "#141824",
+        outfit = "#111827",
+        inner = "#ffffff",
         isFemale = false,
-        isFruit = false,
-        fruitColor = "#dc2626"
-      } = options;
+        flower = false
+      } = opts;
 
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(scale, scale);
 
-      // Outfit / Torso
-      ctx.fillStyle = suit;
-      ctx.beginPath();
-      ctx.moveTo(-88, 95);
-      ctx.quadraticCurveTo(-72, 10, 0, 12);
-      ctx.quadraticCurveTo(72, 10, 88, 95);
-      ctx.lineTo(105, 270);
-      ctx.lineTo(-105, 270);
-      ctx.closePath();
-      ctx.fill();
-
-      // Shirt / Apron
-      ctx.fillStyle = shirt;
-      ctx.beginPath();
-      ctx.moveTo(-34, 15);
-      ctx.lineTo(0, 95);
-      ctx.lineTo(34, 15);
-      ctx.closePath();
-      ctx.fill();
-
-      if (isFruit) {
-        // Anthropomorphic Fruit Character Head
-        ctx.fillStyle = fruitColor;
+      if (isFemale) {
+        ctx.fillStyle = hair;
         ctx.beginPath();
-        ctx.arc(0, -82, 64, 0, Math.PI * 2);
+        ctx.ellipse(0, -52, 76, 132, 0, 0, Math.PI * 2);
         ctx.fill();
-
-        // Leaf on Top
-        ctx.fillStyle = "#22c55e";
-        ctx.beginPath();
-        ctx.ellipse(20, -148, 22, 9, -0.4, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.fillStyle = skin;
-        ctx.fillRect(-18, -28, 36, 45);
-
-        ctx.fillStyle = skin;
-        ctx.beginPath();
-        ctx.ellipse(0, -82, 54, 68, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (isFemale) {
-          ctx.fillStyle = hair;
-          ctx.beginPath();
-          ctx.ellipse(0, -72, 68, 95, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = skin;
-          ctx.beginPath();
-          ctx.ellipse(0, -82, 52, 66, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
       }
 
+      // Shoulders & Outfit
+      ctx.fillStyle = outfit;
+      ctx.beginPath();
+      ctx.moveTo(-95, 92);
+      ctx.quadraticCurveTo(-78, 6, 0, 8);
+      ctx.quadraticCurveTo(78, 6, 95, 92);
+      ctx.lineTo(112, 290);
+      ctx.lineTo(-112, 290);
+      ctx.closePath();
+      ctx.fill();
+
+      // Collar / Neckline
+      ctx.fillStyle = inner;
+      ctx.beginPath();
+      ctx.moveTo(-26, 10);
+      ctx.lineTo(0, 86);
+      ctx.lineTo(26, 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // Neck
+      ctx.fillStyle = skin;
+      ctx.fillRect(-17, -30, 34, 46);
+
+      // Face
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.ellipse(0, -84, 52, 68, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Side shadow
+      ctx.fillStyle = shadow + "55";
+      ctx.beginPath();
+      ctx.ellipse(22, -84, 30, 64, 0, -Math.PI / 2, Math.PI / 2);
+      ctx.fill();
+
+      // Eyebrows
+      ctx.strokeStyle = hair;
+      ctx.lineWidth = 4;
+      [-21, 21].forEach(bx => {
+        ctx.beginPath();
+        ctx.moveTo(bx - 12, -102);
+        ctx.quadraticCurveTo(bx, -108, bx + 12, -101);
+        ctx.stroke();
+      });
+
       // Eyes
-      [-20, 20].forEach(ex => {
+      [-21, 21].forEach(ex => {
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.ellipse(ex, -84, 11, 7, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = "#111827";
+        ctx.fillStyle = "#18181b";
         ctx.beginPath();
-        ctx.arc(ex, -84, 6, 0, Math.PI * 2);
+        ctx.arc(ex, -84, 6.2, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = "#ffffff";
@@ -870,150 +970,48 @@
         ctx.fill();
       });
 
-      // Mouth
-      ctx.strokeStyle = isFruit ? "#ffffff" : "#e11d48";
-      ctx.lineWidth = 3.2;
-      ctx.beginPath();
-      ctx.arc(0, -56, 11, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.stroke();
-
-      if (!isFruit) {
-        ctx.fillStyle = hair;
-        ctx.beginPath();
-        ctx.moveTo(-58, -90);
-        ctx.quadraticCurveTo(-50, -162, 4, -158);
-        ctx.quadraticCurveTo(60, -155, 56, -86);
-        ctx.lineTo(36, -118);
-        ctx.lineTo(12, -96);
-        ctx.lineTo(-10, -122);
-        ctx.lineTo(-36, -96);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      ctx.strokeStyle = accent + "88";
+      // Nose & Lips
+      ctx.strokeStyle = shadow;
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.arc(0, -82, 55, -0.8 * Math.PI, -0.2 * Math.PI);
+      ctx.moveTo(0, -84);
+      ctx.lineTo(-3, -66);
+      ctx.lineTo(4, -64);
       ctx.stroke();
 
-      ctx.restore();
-    }
+      ctx.fillStyle = isFemale ? "#e11d48" : "#be123c";
+      ctx.beginPath();
+      ctx.ellipse(0, -48, 12, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
 
-    function drawDynamicSceneArt(ctx, w, h, sceneIdx, specs) {
-      if (uploadedBgImg) {
-        const scale = Math.max(w / uploadedBgImg.width, h / uploadedBgImg.height);
-        const iw = uploadedBgImg.width * scale;
-        const ih = uploadedBgImg.height * scale;
-        ctx.drawImage(uploadedBgImg, (w - iw) / 2, (h - ih) / 2, iw, ih);
-        return;
-      }
+      // Hair
+      ctx.fillStyle = hair;
+      ctx.beginPath();
+      ctx.moveTo(-58, -90);
+      ctx.quadraticCurveTo(-50, -162, 4, -158);
+      ctx.quadraticCurveTo(60, -155, 56, -86);
+      ctx.lineTo(36, -118);
+      ctx.lineTo(12, -96);
+      ctx.lineTo(-10, -122);
+      ctx.lineTo(-36, -96);
+      ctx.closePath();
+      ctx.fill();
 
-      if (specs.bgMode === "pagoda_town") {
-        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
-        sky.addColorStop(0, "#7dd3fc");
-        sky.addColorStop(0.65, "#e0f2fe");
-        sky.addColorStop(1, "#fef9c3");
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, w, h * 0.72);
-
-        ctx.fillStyle = "#fde68a";
-        [120, 595].forEach((px, idx) => {
-          const baseY = h * 0.56;
-          const sc = idx === 0 ? 1 : 0.82;
-          ctx.save();
-          ctx.translate(px, baseY);
-          ctx.scale(sc, sc);
+      if (flower) {
+        ctx.fillStyle = "#ffffff";
+        [0, 1, 2, 3, 4].forEach(p => {
+          const ang = (p * 72 * Math.PI) / 180;
           ctx.beginPath();
-          ctx.moveTo(-48, 0);
-          ctx.lineTo(0, -145);
-          ctx.lineTo(48, 0);
-          ctx.closePath();
+          ctx.arc(46 + Math.cos(ang) * 9, -112 + Math.sin(ang) * 9, 7, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillRect(-10, -170, 20, 25);
-          ctx.restore();
         });
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.fillRect(250, h * 0.45, 220, 145);
-        ctx.fillStyle = "#0284c7";
-        ctx.fillRect(240, h * 0.43, 240, 24);
-        if (specs.isNurse) {
-          ctx.fillStyle = "#ef4444";
-          ctx.fillRect(352, h * 0.47, 16, 44);
-          ctx.fillRect(338, h * 0.484, 44, 16);
-        }
-
-        ctx.fillStyle = "#475569";
+        ctx.fillStyle = "#facc15";
         ctx.beginPath();
-        ctx.moveTo(260, h * 0.58);
-        ctx.lineTo(460, h * 0.58);
-        ctx.lineTo(w, h);
-        ctx.lineTo(0, h);
-        ctx.closePath();
+        ctx.arc(46, -112, 5, 0, Math.PI * 2);
         ctx.fill();
-      } else if (specs.bgMode === "night_neon") {
-        const grad = ctx.createLinearGradient(0, 0, 0, h);
-        grad.addColorStop(0, "#190924");
-        grad.addColorStop(0.55, "#0b132b");
-        grad.addColorStop(1, "#05070e");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-      } else {
-        const grad = ctx.createLinearGradient(0, 0, 0, h);
-        grad.addColorStop(0, "#fdf2f8");
-        grad.addColorStop(0.5, "#fef3c7");
-        grad.addColorStop(1, "#31102f");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
       }
 
-      // Render cast according to prompt castCount
-      if (specs.castCount === 1) {
-        draw3DPerson(ctx, w / 2, h * 0.62, 1.45, {
-          suit: specs.suitColor,
-          shirt: specs.shirtColor,
-          isFemale: specs.isNurse || specs.isFruitCharacter,
-          isFruit: specs.isFruitCharacter
-        });
-      } else if (specs.castCount === 2) {
-        draw3DPerson(ctx, 275, h * 0.6, 1.32, {
-          suit: specs.suitColor,
-          shirt: specs.shirtColor,
-          isFemale: false,
-          isFruit: specs.isFruitCharacter
-        });
-        draw3DPerson(ctx, 445, h * 0.63, 1.25, {
-          suit: specs.isNurse ? "#991b1b" : "#fff1f2",
-          shirt: "#ffffff",
-          isFemale: true,
-          isFruit: specs.isFruitCharacter
-        });
-      } else if (specs.castCount === 3) {
-        draw3DPerson(ctx, 175, h * 0.45, 0.92, { hair: "#334155", suit: "#1e3a8a", isFemale: false });
-        draw3DPerson(ctx, 360, h * 0.61, 1.35, {
-          suit: specs.suitColor,
-          shirt: specs.shirtColor,
-          isFemale: specs.isNurse,
-          isFruit: specs.isFruitCharacter
-        });
-        draw3DPerson(ctx, 545, h * 0.47, 0.92, { hair: "#3f2e21", suit: "#7e22ce", isFemale: true });
-      } else {
-        draw3DPerson(ctx, 155, h * 0.42, 0.92, { hair: "#3f2e21", suit: "#7e22ce", isFemale: true });
-        draw3DPerson(ctx, 565, h * 0.41, 0.96, { hair: "#334155", suit: "#1e3a8a", isFemale: false });
-        draw3DPerson(ctx, 290, h * 0.59, 1.35, {
-          suit: specs.suitColor,
-          shirt: specs.shirtColor,
-          isFemale: false,
-          isFruit: specs.isFruitCharacter
-        });
-        draw3DPerson(ctx, 445, h * 0.63, 1.26, {
-          suit: specs.isNurse ? "#991b1b" : "#fff1f2",
-          shirt: "#ffffff",
-          isFemale: true,
-          isFruit: specs.isFruitCharacter
-        });
-      }
+      ctx.restore();
     }
 
     function drawPreviewFrame(sceneIdx = 0) {
@@ -1021,34 +1019,102 @@
       const ctx = canvas.getContext("2d");
       const mode = document.getElementById("videoTheme").value;
       const scenes = lastGeneratedPackage.scenes || [];
-      const sc = scenes[sceneIdx] || { index: 1, narration: "SHADOW X • AI Story Studio" };
-      const bannerTitle = (document.getElementById("posterTitleInput")?.value || "ဇာတ်လမ်းသစ် • AI RECAP").trim();
+      const sc = scenes[sceneIdx] || { index: 1, narration: "SHADOW X • AI Movie Recap Pro Studio" };
+      const bannerTitle = (document.getElementById("posterTitleInput")?.value || "အချစ်ကံကြမ္မာ • STORY").trim();
 
-      const promptAll = [
-        document.getElementById("characterLock")?.value || "",
-        document.getElementById("visualStyle")?.value || "",
-        document.getElementById("cameraAspect")?.value || ""
-      ].join(" ");
+      if (uploadedBgImg) {
+        const scale = Math.max(canvas.width / uploadedBgImg.width, canvas.height / uploadedBgImg.height);
+        const iw = uploadedBgImg.width * scale;
+        const ih = uploadedBgImg.height * scale;
+        ctx.drawImage(uploadedBgImg, (canvas.width - iw) / 2, (canvas.height - ih) / 2, iw, ih);
+      } else {
+        const promptAll = [
+          document.getElementById("characterLock")?.value || "",
+          document.getElementById("visualStyle")?.value || "",
+          document.getElementById("cameraAspect")?.value || ""
+        ].join(" ");
 
-      const specs = parsePromptSpecs(promptAll, sc);
-      if (mode === "character_world") {
-        specs.bgMode = "pagoda_town";
-        specs.isNurse = true;
-      } else if (mode === "drama_poster") {
-        specs.bgMode = "drama";
-        specs.castCount = Math.max(2, specs.castCount);
+        const spec = analyzeSituationPrompt(promptAll, sc);
+        if (mode === "garden_drama") spec.bgType = "garden";
+        else if (mode === "pagoda_world") spec.bgType = "pagoda";
+        else if (mode === "night_city") spec.bgType = "night_city";
+
+        drawFullBackground(ctx, canvas.width, canvas.height, spec.bgType, sceneIdx);
+
+        if (spec.castCount === 1) {
+          drawHumanCastMember(ctx, canvas.width / 2, canvas.height * 0.58, 1.48, {
+            outfit: spec.leadMaleSuit,
+            inner: spec.leadMaleShirt,
+            isFemale: false
+          });
+        } else if (spec.castCount === 2) {
+          drawHumanCastMember(ctx, 275, canvas.height * 0.57, 1.38, {
+            outfit: spec.leadMaleSuit,
+            inner: spec.leadMaleShirt,
+            isFemale: false
+          });
+          drawHumanCastMember(ctx, 450, canvas.height * 0.61, 1.32, {
+            outfit: spec.leadFemaleDress,
+            inner: "#fff1f2",
+            isFemale: true,
+            flower: true
+          });
+        } else if (spec.castCount === 3) {
+          drawHumanCastMember(ctx, 560, canvas.height * 0.40, 0.96, {
+            hair: "#334155",
+            outfit: spec.bgMaleSuit,
+            inner: "#e2e8f0",
+            isFemale: false
+          });
+          drawHumanCastMember(ctx, 275, canvas.height * 0.58, 1.38, {
+            outfit: spec.leadMaleSuit,
+            inner: spec.leadMaleShirt,
+            isFemale: false
+          });
+          drawHumanCastMember(ctx, 450, canvas.height * 0.62, 1.32, {
+            outfit: spec.leadFemaleDress,
+            inner: "#fff1f2",
+            isFemale: true,
+            flower: true
+          });
+        } else {
+          // 4 Human Drama Cast (2 background + 2 leads in front)
+          drawHumanCastMember(ctx, 165, canvas.height * 0.40, 0.94, {
+            hair: "#3b2820",
+            outfit: spec.bgFemaleDress,
+            inner: "#fce7f3",
+            isFemale: true
+          });
+          drawHumanCastMember(ctx, 565, canvas.height * 0.39, 0.98, {
+            hair: "#334155",
+            outfit: spec.bgMaleSuit,
+            inner: "#e2e8f0",
+            isFemale: false
+          });
+          drawHumanCastMember(ctx, 285, canvas.height * 0.58, 1.4, {
+            outfit: spec.leadMaleSuit,
+            inner: spec.leadMaleShirt,
+            isFemale: false
+          });
+          drawHumanCastMember(ctx, 455, canvas.height * 0.62, 1.32, {
+            outfit: spec.leadFemaleDress,
+            inner: "#fff1f2",
+            isFemale: true,
+            flower: true
+          });
+        }
       }
 
-      drawDynamicSceneArt(ctx, canvas.width, canvas.height, sceneIdx, specs);
-
+      // Scene pill
       ctx.fillStyle = "rgba(9, 13, 22, 0.72)";
-      ctx.fillRect(canvas.width / 2 - 92, 44, 184, 42);
+      ctx.fillRect(canvas.width / 2 - 92, 42, 184, 40);
       ctx.fillStyle = "#fde047";
-      ctx.font = "bold 22px sans-serif";
+      ctx.font = "bold 21px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(`SCENE ${sc.index}`, canvas.width / 2, 72);
+      ctx.fillText(`SCENE ${sc.index}`, canvas.width / 2, 69);
 
-      ctx.fillStyle = "rgba(20, 10, 28, 0.86)";
+      // Bottom Title & Caption Banner
+      ctx.fillStyle = "rgba(18, 9, 26, 0.86)";
       ctx.fillRect(36, 935, canvas.width - 72, 185);
       ctx.strokeStyle = "#f59e0b";
       ctx.lineWidth = 3;
@@ -1173,7 +1239,7 @@
       let list = [];
       try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
       if (!list.length) {
-        el.innerHTML = `<div class="history-item" style="color: var(--muted);">သိမ်းထားသော မှတ်တမ်း မရှိသေးပါ။</div>`;
+        el.innerHTML = `<div class="history-item" style="color: var(--muted);">သိမ်းဆည်းထားသော မှတ်တမ်း မရှိသေးပါ။</div>`;
         return;
       }
       el.innerHTML = list.map((item, i) => `
